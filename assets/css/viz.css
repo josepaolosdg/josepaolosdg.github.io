@@ -1,0 +1,541 @@
+/* ==========================================================================
+   Interactive visualisations: capabilities constellation, workflow runner.
+   Both are built by JS; without it, the capability rows and step lists
+   below them carry the same content.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Constellation layout
+   -------------------------------------------------------------------------- */
+
+.constellation:empty {
+  display: none;
+}
+
+.constellation {
+  display: grid;
+  gap: var(--space-8);
+  margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  padding: clamp(1rem, 0.5rem + 2vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(40rem 26rem at 70% 50%, rgb(0 71 171 / 0.16), transparent 70%),
+    linear-gradient(var(--line-soft) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem,
+    var(--navy-950);
+}
+
+.constellation__side {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  min-width: 0;
+}
+
+.constellation__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--electric-text);
+}
+
+.constellation__controls {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.constellation__btn {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgb(10 20 40 / 0.7);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.constellation__btn-num {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--electric-text);
+}
+
+.constellation__btn:hover,
+.constellation__btn.is-lit {
+  border-color: var(--electric);
+  color: var(--text);
+}
+
+.constellation__btn[aria-pressed="true"] {
+  border-color: var(--electric);
+  background: var(--electric-fill);
+  color: #fff;
+}
+
+.constellation__btn[aria-pressed="true"] .constellation__btn-num {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.constellation__panel {
+  display: grid;
+  gap: var(--space-3);
+  min-height: 9rem;
+  align-content: start;
+}
+
+.constellation__stat {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.constellation__stat strong {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.constellation__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--electric-text);
+}
+
+.constellation__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.constellation__text {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.constellation__projects {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.constellation__stage {
+  position: relative;
+  min-width: 0;
+}
+
+.constellation__graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+}
+
+/* Narrow screens: controls, then the map, then the details, so a selection
+   lights the map right under the buttons. */
+@media (max-width: 1023px) {
+  .constellation__side {
+    display: contents;
+  }
+
+  .constellation__panel {
+    order: 1;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .constellation {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: center;
+  }
+
+  .constellation__controls {
+    display: grid;
+    overflow: visible;
+  }
+
+  .constellation__btn {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Constellation graph
+   -------------------------------------------------------------------------- */
+
+.c-edge {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+}
+
+.c-tech circle {
+  fill: var(--electric-text);
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+.c-tech.is-shared circle {
+  fill: var(--cyan);
+}
+
+.c-tech text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--muted);
+  transition: fill var(--dur-base) var(--ease-out);
+}
+
+.c-node {
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.c-hub {
+  cursor: pointer;
+}
+
+.c-hub__ring {
+  fill: var(--navy-900);
+  stroke: var(--electric);
+  stroke-width: 1.25;
+  transition: fill var(--dur-base) var(--ease-out), stroke var(--dur-base) var(--ease-out);
+}
+
+.c-hub__halo {
+  fill: none;
+  stroke: var(--electric);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  opacity: 0.35;
+  transition: opacity var(--dur-base) var(--ease-out), stroke var(--dur-base) var(--ease-out);
+}
+
+.c-hub__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  fill: var(--electric-text);
+}
+
+.c-hub__label {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  fill: var(--text);
+}
+
+/* Focus state: lit nodes and edges glow; everything else steps back. */
+.has-focus .c-node:not(.is-lit) {
+  opacity: 0.22;
+}
+
+.has-focus .c-edge {
+  opacity: 0.25;
+}
+
+.has-focus .c-edge.is-lit {
+  opacity: 1;
+  stroke: var(--electric-text);
+}
+
+.c-tech.is-lit text {
+  fill: var(--text);
+}
+
+.c-tech.is-lit circle {
+  fill: var(--cyan);
+}
+
+.c-hub.is-lit .c-hub__ring {
+  fill: var(--electric-fill);
+  stroke: var(--cyan);
+}
+
+.c-hub.is-lit .c-hub__num {
+  fill: #fff;
+}
+
+.c-hub.is-lit .c-hub__halo {
+  opacity: 1;
+  stroke: var(--cyan);
+}
+
+/* Mobile: only lit technologies show their labels, so the map stays legible. */
+@media (max-width: 639px) {
+  .c-tech text {
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .c-tech.is-lit text {
+    opacity: 1;
+  }
+
+  .c-hub__label {
+    font-size: 13px;
+  }
+
+  /* The details panel names the selected capability; free its label's space for the stack. */
+  .has-focus .c-hub.is-lit .c-hub__label {
+    opacity: 0;
+  }
+}
+
+/* Entrance: nodes bloom from their centre, edges draw from the hubs. */
+.c-node__body {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.motion .constellation:not(.is-static) .c-node__body {
+  opacity: 0;
+  transform: scale(0.2);
+  transition:
+    opacity 700ms var(--ease-out) var(--delay, 0ms),
+    transform 900ms var(--ease-out) var(--delay, 0ms);
+}
+
+.motion .constellation:not(.is-static) .c-edge {
+  stroke-dashoffset: 1;
+  transition:
+    stroke-dashoffset 1100ms var(--ease-draw) var(--delay, 0ms),
+    stroke var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.motion .constellation .is-in .c-node__body {
+  opacity: 1;
+  transform: none;
+}
+
+.motion .constellation .is-in .c-edge {
+  stroke-dashoffset: 0;
+}
+
+/* Hub halo slowly turns once revealed (decorative; stops under reduced motion). */
+.motion .constellation .is-in .c-hub__halo {
+  animation: halo-turn 24s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes halo-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Workflow runner
+   -------------------------------------------------------------------------- */
+
+.flow__run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-2);
+}
+
+.flow__run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--electric);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.flow__run-btn svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: var(--cyan);
+}
+
+.flow__run-btn:hover {
+  background: var(--electric-fill);
+}
+
+.flow__run-btn[aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: progress;
+}
+
+.flow__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.flow__status::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.is-running .flow__status {
+  color: var(--cyan);
+}
+
+.is-running .flow__status::before {
+  background: var(--cyan);
+  animation: status-blink 0.9s steps(2, jump-none) infinite;
+}
+
+.is-complete .flow__status {
+  color: var(--electric-text);
+}
+
+.is-complete .flow__status::before {
+  background: #3ddc97;
+}
+
+@keyframes status-blink {
+  50% { opacity: 0.25; }
+}
+
+/* Step states during a run */
+.flow__step {
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.flow__step::before,
+.motion [data-reveal="flow"].is-in .flow__step::before {
+  transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.is-running .flow__step:not(.is-active):not(.is-done) {
+  color: var(--muted);
+}
+
+.flow__step.is-active {
+  color: var(--text);
+}
+
+.flow__step.is-active::before {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px rgb(56 214 245 / 0.18), 0 0 1rem rgb(56 214 245 / 0.6);
+}
+
+.flow__step.is-done::before {
+  border-color: var(--electric);
+  background: var(--electric);
+}
+
+.flow__step--guard.is-standby::before {
+  border-color: #f5b041;
+  border-style: dashed;
+}
+
+.flow__step--guard.is-standby::after {
+  content: "On error";
+  margin-left: var(--space-2);
+  padding: 0.05rem 0.35rem;
+  border: 1px solid rgb(245 176 65 / 0.5);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5b041;
+  vertical-align: 0.1em;
+}
+
+/* The packet riding the signal line */
+.flow__packet {
+  position: absolute;
+  top: 0;
+  left: calc(0.3125rem - 3.5px);
+  width: 8px;
+  height: 22px;
+  margin-top: -11px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, transparent, var(--cyan) 70%, #fff);
+  box-shadow: 0 0 12px var(--cyan);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-running .flow__packet {
+  opacity: 1;
+}
+
+.flow__packet.is-moving {
+  transition: transform 520ms var(--ease-in-out), opacity var(--dur-base) var(--ease-out);
+}
+
+/* Two-column steps have no single signal line: steps light without a packet. */
+@media (min-width: 1024px) {
+  .flow--wide .flow__packet,
+  .flow--wide .flow__steps::after {
+    display: none;
+  }
+}
+
+/* Progress drawn along the line while running */
+.flow__steps::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  left: 0.3125rem;
+  width: 1px;
+  height: var(--run-progress, 0px);
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+  opacity: 0;
+  transition: height 520ms var(--ease-in-out), opacity var(--dur-base) var(--ease-out);
+}
+
+.is-running .flow__steps::after,
+.is-complete .flow__steps::after {
+  opacity: 1;
+}
+
+@media print {
+  .constellation,
+  .flow__run,
+  .flow__packet {
+    display: none;
+  }
+}

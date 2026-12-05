@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="assets/css/sections.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <link rel="stylesheet" href="assets/css/effects.css">
+  <link rel="stylesheet" href="assets/css/viz.css">
   <script type="importmap">
     {
       "imports": {
@@ -189,8 +190,11 @@
           <p class="section-head__intro">Six areas of work, each with the technologies used and the projects that used them.</p>
         </header>
 
+        <!-- Interactive map, built by constellation.js from the rows below -->
+        <div class="constellation" data-constellation></div>
+
         <ol class="cap-list">
-          <li class="cap">
+          <li class="cap" data-short="Enterprise apps">
             <span class="cap__num" aria-hidden="true">01</span>
             <div class="cap__main">
               <h3 class="cap__title">Enterprise application development</h3>
@@ -212,7 +216,7 @@
             </div>
           </li>
 
-          <li class="cap">
+          <li class="cap" data-short="Backend">
             <span class="cap__num" aria-hidden="true">02</span>
             <div class="cap__main">
               <h3 class="cap__title">Backend engineering</h3>
@@ -233,7 +237,7 @@
             </div>
           </li>
 
-          <li class="cap">
+          <li class="cap" data-short="Integration">
             <span class="cap__num" aria-hidden="true">03</span>
             <div class="cap__main">
               <h3 class="cap__title">API &amp; system integration</h3>
@@ -254,7 +258,7 @@
             </div>
           </li>
 
-          <li class="cap">
+          <li class="cap" data-short="Automation">
             <span class="cap__num" aria-hidden="true">04</span>
             <div class="cap__main">
               <h3 class="cap__title">Automation engineering</h3>
@@ -275,7 +279,7 @@
             </div>
           </li>
 
-          <li class="cap">
+          <li class="cap" data-short="AI">
             <span class="cap__num" aria-hidden="true">05</span>
             <div class="cap__main">
               <h3 class="cap__title">AI-powered solutions</h3>
@@ -298,7 +302,7 @@
             </div>
           </li>
 
-          <li class="cap">
+          <li class="cap" data-short="Data">
             <span class="cap__num" aria-hidden="true">06</span>
             <div class="cap__main">
               <h3 class="cap__title">Database engineering</h3>
