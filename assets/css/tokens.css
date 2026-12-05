@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Design tokens: "Signal & System"
+   Single source of truth for colour, type, space, shape and motion.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("../fonts/clash-display-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("../fonts/clash-display-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colour: surfaces */
+  --navy-950: #050a18;
+  --navy-900: #0a1428;
+  --navy-800: #0f1e3d;
+  --line: #1b2d57;
+  --line-soft: rgb(27 45 87 / 0.45);
+
+  /* Colour: accents */
+  --cobalt: #0047ab;
+  --electric: #2f6bff;        /* lines, accents, large text (4.4:1 on navy-950) */
+  --electric-text: #6f98ff;   /* small electric text (7.2:1 on navy-950) */
+  --electric-fill: #2a62f2;   /* button fill: white label 5.1:1 */
+  --electric-fill-hover: #1d4fd6;
+  --electric-soft: rgb(47 107 255 / 0.16);
+  --cyan: #38d6f5; /* reserved for "live data" signals */
+
+  /* Colour: text */
+  --text: #e8eef9;
+  --muted: #8b9bc0;
+  --focus: #7fa6ff;
+
+  /* Type families */
+  --font-display: "Clash Display", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Type scale (fluid) */
+  --step--1: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --step-0: clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem);
+  --step-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --step-display: clamp(3.25rem, 1.2rem + 9.2vw, 10rem);
+
+  /* Space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --page-max: 90rem;          /* 1440px */
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 4rem);
+  --measure: 34rem;
+
+  /* Shape */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-slow: 600ms;
+  --dur-xslow: 1200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);   /* expo-out */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Layers */
+  --z-bg: 0;
+  --z-content: 1;
+  --z-header: 50;
+}
+
+/* Breakpoints (reference only; custom properties can't be used in media queries):
+   480px · 768px · 1024px · 1440px */
