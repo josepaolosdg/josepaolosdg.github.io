@@ -2,10 +2,16 @@ import { createSignalField } from './signal-field.js';
 import { initNav } from './nav.js';
 import { initGallery } from './gallery.js';
 import { initMotion } from './motion.js';
+import { initDecode } from './decode.js';
+import { initEffects } from './effects.js';
+import { initTicker } from './ticker.js';
 
 initNav();
 initGallery();
 initMotion();
+initDecode();
+initEffects();
+initTicker();
 
 const hero = document.querySelector('.hero');
 const field = hero?.querySelector('.hero__field');
