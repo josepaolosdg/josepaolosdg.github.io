@@ -29,7 +29,7 @@ Open pages through a server rather than `file://`, so that ES modules and relati
 - Git runs with `core.ignorecase=true` and some image files were committed with lowercase extensions but exist on disk in uppercase: use `git ls-files` rather than `find -name` when matching tracked files by extension.
 - Integration logos in `assets/img/logos/` render in 24px squares, so each SVG's `viewBox` is cropped to the icon mark (wordmark lettering falls outside it).
 - Launch files: `404.html` (absolute asset paths, since GitHub Pages serves it at any depth), `robots.txt`, `sitemap.xml`, and a Person JSON-LD block in the head. `assets/img/og-image.jpg` (1200×630) is a screenshot of the hero; regenerate it if the hero changes. `main.js` loads `gallery.js` with a dynamic import, so a browser without import maps loses only the lightbox (the links still open the images).
-- Image folders are named by kind of system (`telecom`, `hospital`, `expo`, `delivery`), never by client; keep it that way for new galleries.
+- Image folders are named by kind of system (`benchmarks`, `telecom`, `hospital`, `expo`, `delivery`), never by client; keep it that way for new galleries.
 - `docs/` is git-ignored local reference material; the published CV is `assets/cv/jose-paolo-de-guzman-cv.pdf`.
 
 ## Redesign direction (agreed with the user)
