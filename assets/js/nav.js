@@ -14,8 +14,11 @@ function initHeaderState() {
   if (!header) return;
 
   let ticking = false;
+  const root = document.documentElement;
   const update = () => {
+    const max = root.scrollHeight - window.innerHeight;
     header.classList.toggle('is-scrolled', window.scrollY > 8);
+    header.style.setProperty('--progress', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
     ticking = false;
   };
 
