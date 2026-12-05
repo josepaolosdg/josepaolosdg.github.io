@@ -5,6 +5,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Jose Paolo de Guzman | Senior Web Developer</title>
+    <meta name="description"
+        content="Jose Paolo de Guzman: Senior Web Developer with 10+ years building enterprise systems, backend APIs, integrations, automation and AI-powered workflows.">
+    <link rel="canonical" href="https://josepaolosdg.github.io/">
+    <meta name="theme-color" content="#0b0b0d">
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://josepaolosdg.github.io/">
+    <meta property="og:title" content="Jose Paolo de Guzman | Senior Web Developer">
+    <meta property="og:description"
+        content="10+ years building enterprise systems, backend APIs, integrations, automation and AI-powered workflows.">
+    <meta property="og:image" content="https://josepaolosdg.github.io/profile.png">
+    <meta name="twitter:card" content="summary">
 
     <!-- Fonts & icons -->
     <link
@@ -361,6 +375,19 @@
             padding: 4px;
         }
 
+        /* icon stand-in where no logo file is available */
+        .integration-icons .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.01);
+            color: var(--accent);
+            font-size: 18px;
+        }
+
         /* codes / inline badges */
         code {
             background: rgba(255, 255, 255, 0.02);
@@ -458,10 +485,37 @@
                 display: flex;
                 flex-direction: row;
                 align-items: center;
+                justify-content: space-between;
                 padding: 10px 14px;
                 z-index: 40;
                 border-right: none;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+                background: var(--bg);
+            }
+
+            /* top bar: avatar on the left, nav icons in one row on the right */
+            .brand {
+                margin-bottom: 0;
+            }
+
+            .avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+            }
+
+            nav.main-nav {
+                flex-direction: row;
+                gap: 2px;
+                margin-top: 0;
+            }
+
+            nav a {
+                padding: 10px 9px;
+            }
+
+            nav a:hover {
+                transform: none;
             }
 
             main.content {
@@ -482,61 +536,6 @@
                 margin-bottom: 18px;
             }
         }
-
-        /* === MOBILE FIXES === */
-        @media screen and (max-width: 768px) {
-            .sidebar {
-                width: 100%;
-                height: 60px;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                padding: 0 20px;
-                position: fixed;
-                top: 0;
-                left: 0;
-                z-index: 1000;
-                border-right: none;
-                border-bottom: 1px solid #222;
-            }
-
-            .sidebar h1 {
-                font-size: 1.2rem;
-            }
-
-            .menu-toggle {
-                display: block;
-                font-size: 1.5rem;
-                cursor: pointer;
-            }
-
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                background: #0d0d0d;
-                position: absolute;
-                top: 60px;
-                left: 0;
-                border-top: 1px solid #222;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .nav-links a {
-                padding: 15px;
-                border-bottom: 1px solid #222;
-                text-align: center;
-            }
-
-            .content {
-                margin-left: 0;
-                padding-top: 80px;
-            }
-        }
-
 
         /* small helper for subtle separators */
         .muted-line {
@@ -649,22 +648,21 @@
             <div style="display:flex; gap:12px; align-items:flex-start;">
                 <div class="accent-bar" aria-hidden="true"></div>
                 <nav class="main-nav" id="sidebarNav" aria-label="Primary navigation">
-                    <a href="#about" class="nav-link active"><i class="fas fa-user"></i><span>About</span></a>
-                    <a href="#skills" class="nav-link"><i class="fas fa-code"></i><span>Skills</span></a>
-                    <a href="#automation" class="nav-link"><i class="fas fa-robot"></i><span>Automation</span></a>
-                    <a href="#projects" class="nav-link"><i class="fas fa-briefcase"></i><span>Projects</span></a>
-                    <a href="#workflows" class="nav-link"><i
+                    <a href="#about" class="nav-link active" aria-label="About"><i class="fas fa-user"></i><span>About</span></a>
+                    <a href="#skills" class="nav-link" aria-label="Skills"><i class="fas fa-code"></i><span>Skills</span></a>
+                    <a href="#automation" class="nav-link" aria-label="Automation"><i class="fas fa-robot"></i><span>Automation</span></a>
+                    <a href="#projects" class="nav-link" aria-label="Projects"><i class="fas fa-briefcase"></i><span>Projects</span></a>
+                    <a href="#workflows" class="nav-link" aria-label="Workflows"><i
                             class="fas fa-project-diagram"></i><span>Workflows</span></a>
-                    <a href="#contact" class="nav-link"><i class="fas fa-envelope"></i><span>Contact</span></a>
+                    <a href="#contact" class="nav-link" aria-label="Contact"><i class="fas fa-envelope"></i><span>Contact</span></a>
                 </nav>
             </div>
 
             <div class="sidebar-footer">
                 <div class="socials" aria-hidden="false">
                     <a href="mailto:pao.fortress@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/paolo-dg-3a6963109" target="_blank" title="LinkedIn"><i
-                            class="fab fa-linkedin"></i></a>
-                    <a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/paolo-dg-3a6963109" target="_blank" rel="noopener"
+                        title="LinkedIn"><i class="fab fa-linkedin"></i></a>
                 </div>
 
                 <div class="muted-line" role="presentation"></div>
@@ -736,13 +734,13 @@
                     <h2>Automation Tools</h2>
                     <div class="skills-grid">
                         <div class="skill-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/N8n-logo-new.svg" alt="n8n">
+                            <img src="assets/img/logos/n8n.svg" alt="n8n">
                             <div>
                                 <div class="skill-name">n8n (Open Source Automation)</div>
                             </div>
                         </div>
                         <div class="skill-card">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Microsoft_Power_Automate.svg"
+                            <img src="assets/img/logos/power-automate.svg"
                                 alt="Power Automate">
                             <div>
                                 <div class="skill-name">Microsoft Power Automate</div>
@@ -788,7 +786,7 @@
                     </div>
 
                     <div class="project-group">
-                        <h3>Microsourcing (2020–2022)</span>)</h3>
+                        <h3>Microsourcing (2020–2022)</h3>
                         <p class="project-desc">
                             A suite of enterprise tools built for an Australian accounting firm, including medical
                             benchmarks,
@@ -805,9 +803,9 @@
                                 Puppeteer/Playwright bots to automate repetitive tasks such as data extraction,
                                 scheduled scraping, and file processing.</li>
                             <li class="clickable" onclick="openProjectGallery('ai_invoice_parser')"><strong>AI Invoice Workflow:</strong> Power Automate & AI integration for invoice
-                                parsing and storing structured invoice data (no gallery).</li>
+                                parsing and storing structured invoice data.</li>
                             <li class="clickable" onclick="openProjectGallery('client_onboarding_power_automate')"><strong>Client Intake AI Agent:</strong> Internal AI agent for lead intake integrated
-                                with Power Automate (no gallery).</li>
+                                with Power Automate.</li>
                         </ul>
                     </div>
 
@@ -883,12 +881,12 @@
                         <p><strong>Tech Stack:</strong> n8n, QuickBooks API, Google Drive API, Airtable API, Slack API
                         </p>
                         <div class="integration-icons">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/N8n-logo-new.svg" alt="n8n">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Intuit_QuickBooks_logo.svg/330px-Intuit_QuickBooks_logo.svg.png"
+                            <img src="assets/img/logos/n8n.svg" alt="n8n">
+                            <img src="assets/img/logos/quickbooks.svg"
                                 alt="QuickBooks">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Airtable_Logo.svg/163px-Airtable_Logo.svg.png"
+                            <img src="assets/img/logos/airtable.svg"
                                 alt="Airtable">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Slack_Technologies_Logo.svg"
+                            <img src="assets/img/logos/slack.svg"
                                 alt="Slack">
                         </div>
 
@@ -922,13 +920,13 @@
                         <p><strong>Tech Stack:</strong> Microsoft Power Automate, AI Builder, Outlook, SQL Data
                             Warehouse, Power BI</p>
                         <div class="integration-icons">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Microsoft_Power_Automate.svg"
+                            <img src="assets/img/logos/power-automate.svg"
                                 alt="Power Automate">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Microsoft_Office_Outlook_%282018%E2%80%932024%29.svg/512px-Microsoft_Office_Outlook_%282018%E2%80%932024%29.svg.png"
+                            <img src="assets/img/logos/outlook.svg"
                                 alt="Outlook">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Icon_AI_brain_blue.svg/250px-Icon_AI_brain_blue.svg.png"
+                            <img src="assets/img/logos/ai-builder.svg"
                                 alt="AI Builder">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Database_font_awesome_white.svg/250px-Database_font_awesome_white.svg.png"
+                            <img src="assets/img/logos/database.svg"
                                 alt="Data Warehouse">
                         </div>
                     </div>
@@ -960,13 +958,13 @@
                         <p><strong>Tech Stack:</strong> Microsoft Power Automate, AI Builder, Outlook, Microsoft Teams,
                             Excel / SharePoint</p>
                         <div class="integration-icons">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Microsoft_Power_Automate.svg"
+                            <img src="assets/img/logos/power-automate.svg"
                                 alt="Power Automate">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Microsoft_Office_Outlook_%282018%E2%80%932024%29.svg/512px-Microsoft_Office_Outlook_%282018%E2%80%932024%29.svg.png"
+                            <img src="assets/img/logos/outlook.svg"
                                 alt="Outlook">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Icon_AI_brain_blue.svg/250px-Icon_AI_brain_blue.svg.png"
+                            <img src="assets/img/logos/ai-builder.svg"
                                 alt="AI Builder">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Microsoft_Teams.png/330px-Microsoft_Teams.png"
+                            <img src="assets/img/logos/teams.png"
                                 alt="Microsoft Teams">
                         </div>
 
@@ -1001,12 +999,12 @@
                         </ul>
                         <p><strong>Tech Stack:</strong> n8n, Gmail API, Google Sheets API, Facebook Graph API</p>
                         <div class="integration-icons">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/N8n-logo-new.svg" alt="n8n">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Gmail_icon_%282020%29.svg/330px-Gmail_icon_%282020%29.svg.png"
+                            <img src="assets/img/logos/n8n.svg" alt="n8n">
+                            <img src="assets/img/logos/gmail.svg"
                                 alt="Gmail">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Google_Sheets_logo_%282014-2020%29.svg/49px-Google_Sheets_logo_%282014-2020%29.svg.png"
+                            <img src="assets/img/logos/google-sheets.svg"
                                 alt="Google Sheets">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/FB_Logo_PNG.png/250px-FB_Logo_PNG.png"
+                            <img src="assets/img/logos/facebook.png"
                                 alt="Facebook">
                         </div>
                     </div>
@@ -1041,14 +1039,13 @@
                         <p><strong>Tech Stack:</strong> n8n, Google Gemini (AI), OpenWeatherMap API, Google Sheets API,
                             Imejis API, Facebook Graph API</p>
                         <div class="integration-icons">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/N8n-logo-new.svg" alt="n8n">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Gemini_sparkle_v002.svg/28px-Gemini_sparkle_v002.svg.png"
+                            <img src="assets/img/logos/n8n.svg" alt="n8n">
+                            <img src="assets/img/logos/gemini.svg"
                                 alt="Google Gemini">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9b/OpenWeather_Logo.svg"
-                                alt="OpenWeather">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Google_Sheets_logo_%282014-2020%29.svg/49px-Google_Sheets_logo_%282014-2020%29.svg.png"
+                            <span class="logo-icon" role="img" aria-label="OpenWeather" title="OpenWeather"><i class="fas fa-cloud-sun" aria-hidden="true"></i></span>
+                            <img src="assets/img/logos/google-sheets.svg"
                                 alt="Google Sheets">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/FB_Logo_PNG.png/250px-FB_Logo_PNG.png"
+                            <img src="assets/img/logos/facebook.png"
                                 alt="Facebook">
                         </div>
                     </div>
@@ -1094,13 +1091,13 @@
                         <p><strong>Tech Stack:</strong> n8n, Vapi (GPT-5), ElevenLabs, Google Calendar API, Airtable</p>
 
                         <div class="integration-icons">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/N8n-logo-new.svg" alt="n8n">
-                            <img src="https://www.vapi.ai/icon.svg" alt="Vapi" style="height:40px;">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Google_Calendar_icon_%282020%29.svg/250px-Google_Calendar_icon_%282020%29.svg.png"
+                            <img src="assets/img/logos/n8n.svg" alt="n8n">
+                            <img src="assets/img/logos/vapi.svg" alt="Vapi" style="height:40px;">
+                            <img src="assets/img/logos/google-calendar.svg"
                                 alt="Google Calendar">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Airtable_Logo.svg/163px-Airtable_Logo.svg.png"
+                            <img src="assets/img/logos/airtable.svg"
                                 alt="Airtable">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/ElevenLabs_logo_%282022-2024%29.png"
+                            <img src="assets/img/logos/elevenlabs.png"
                                 alt="ElevenLabs" style="height:40px;">
                         </div>
                     </div>
@@ -1111,19 +1108,20 @@
                     <h2>Contact Me</h2>
                     <p>Email: <a href="mailto:pao.fortress@gmail.com">pao.fortress@gmail.com</a></p>
                     <p>LinkedIn: <a href="https://www.linkedin.com/in/paolo-dg-3a6963109?trk=contact-info"
-                            target="_blank">Pao DG</a></p>
+                            target="_blank" rel="noopener">Pao DG</a></p>
                     <div class="small muted" style="margin-top:12px; color:var(--muted); font-size:13px;">
                         Available for contracts, long-term engagements, and technical leadership roles.
                     </div>
                 </section>
 
-                <div class="footer small">&copy; 2025 Jose Paolo de Guzman. All Rights Reserved.</div>
+                <div class="footer small">&copy; <span id="copyright-year">2026</span> Jose Paolo de Guzman. All Rights Reserved.</div>
             </div>
         </main>
     </div>
 
     <!-- PROJECT IMAGE POPUP -->
-    <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="Project screenshots">
         <button class="close-modal" aria-label="Close gallery" onclick="closeProjectModal()">&times;</button>
         <img id="projectModalImg" class="modal-image" src="" alt="Project image">
         <button class="prev" aria-label="Previous image" onclick="changeSlide(-1)">&#10094;</button>
@@ -1176,134 +1174,122 @@
                 });
             });
 
-            // Accessibility: allow arrow keys to jump sections
-            document.addEventListener('keydown', (e) => {
-                if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(e.key)) {
-                    e.preventDefault();
-                    const visible = Array.from(sections).findIndex(s => s.classList.contains('visible'));
-                    let idx = visible;
-                    if (e.key === 'ArrowDown' || e.key === 'PageDown') idx = Math.min(sections.length - 1, visible + 1);
-                    if (e.key === 'ArrowUp' || e.key === 'PageUp') idx = Math.max(0, visible - 1);
-                    if (idx >= 0 && sections[idx]) document.querySelector('main.content').scrollTo({ top: sections[idx].offsetTop - 12, behavior: 'smooth' });
-                }
-            });
-
-            // Get the current year
-            const currentYear = new Date().getFullYear();
-
-            // Replace the "Present" text with the current year
-            document.getElementById('current-year').textContent = currentYear;
+            // Footer copyright year
+            const yearEl = document.getElementById('copyright-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
 
         })();
     </script>
 
     <script>
         /*
-          Project gallery logic
-          Expects images at: img/projects/<project-key>/<filename>
-          Placeholders used here: 1.jpg, 2.jpg etc — replace with your actual images.
+          Project gallery
+          A trigger calls openProjectGallery('<key>'). Images live in
+          img/<key with "_" replaced by "-">/ and are listed below.
         */
         let currentProject = "";
         let currentIndex = 0;
+        let currentLabel = "";
+        let lastTrigger = null;
 
-        // update/add filenames per project as you upload real images
         const projectImages = {
-            /* ai-email-task-extractor */
-            ai_email_task_extractor: ["1.png"],
-            /* ai-invoice-parser */
-            ai_invoice_parser: ["1.png"],
-            /* ai-receptionist */
-            ai_receptionist: ["1.png"],
-            /* amb */
-            amb: ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png", "7.png"],
-            /* client-onboarding */
-            client_onboarding_n8n: ["1.png"],
-            client_onboarding_power_automate: ["1.png"],
-            /* ekyc */
-            ekyc: ["1.png", "2.png", "3.png", "4.png", "5.png"],
-            /* fb-approval-posting */
-            fb_approval_posting: ["1.png"],
-            /* globe */
-            globe: ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png", "7.png"],
-            /* pasabuy */
-            pasabuy: ["1.jpg", "2.jpg", "3.jpg"],
-            /* philcon */
-            philconstruct: ["1.png", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"],
-            /* socmed-ai-content-creator */
-            socmed_ai_content_creator: ["1.png", "2.png"],
-            /* tmc */
-            mytmc: ["1.png"],
-            /* xpm */
-            xero: ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png"],
-            client_onboarding_n8n: ["1.png"],
-            ai_invoice_parser: ["1.png"],
-            ai_email_task_extractor: ["1.png"],
-            fb_approval_posting: ["1.png"],
-            ai_socmed_content_creator: ["1.png", "2.png"],
-            ai_receptionist: ["1.png"],
+            ai_email_task_extractor: ["1.webp"],
+            ai_invoice_parser: ["1.webp"],
+            ai_receptionist: ["1.webp"],
+            ai_socmed_content_creator: ["1.webp", "2.webp"],
+            amb: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+            client_onboarding_n8n: ["1.webp"],
+            client_onboarding_power_automate: ["1.webp"],
+            ekyc: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
+            fb_approval_posting: ["1.webp"],
+            globe: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
+            mytmc: ["1.webp"],
+            pasabuy: ["1.webp", "2.webp", "3.webp"],
+            philconstruct: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
+            xero: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
         };
 
+        const modal = document.getElementById("projectModal");
+        const modalImg = document.getElementById("projectModalImg");
+        const navButtons = modal.querySelectorAll(".prev, .next");
+
         function openProjectGallery(projectKey) {
-            if (!projectImages[projectKey] || projectImages[projectKey].length === 0) {
-                // fallback: show a default placeholder image if none provided
-                document.getElementById("projectModalImg").src = "img/projects/placeholder.jpg";
-                currentProject = "";
-                currentIndex = 0;
-                document.getElementById("projectModal").style.display = "block";
-                document.getElementById("projectModal").setAttribute("aria-hidden", "false");
-                return;
-            }
+            const images = projectImages[projectKey];
+            if (!images || images.length === 0) return;
+
+            lastTrigger = document.activeElement;
+            const labelSource = lastTrigger && (lastTrigger.querySelector("strong") || lastTrigger);
+            currentLabel = labelSource ? labelSource.textContent.replace(/[:\s]+$/, "").replace(/\s+/g, " ").trim() : "Project";
 
             currentProject = projectKey;
             currentIndex = 0;
             showSlide(0);
-            document.getElementById("projectModal").style.display = "block";
-            document.getElementById("projectModal").setAttribute("aria-hidden", "false");
+            navButtons.forEach(b => b.hidden = images.length < 2);
+            modal.style.display = "block";
+            modal.setAttribute("aria-hidden", "false");
+            modal.querySelector(".close-modal").focus();
         }
 
         function closeProjectModal() {
-            document.getElementById("projectModal").style.display = "none";
-            document.getElementById("projectModal").setAttribute("aria-hidden", "true");
+            modal.style.display = "none";
+            modal.setAttribute("aria-hidden", "true");
             // clear src to stop large images from staying in memory on mobile
-            document.getElementById("projectModalImg").src = "";
+            modalImg.removeAttribute("src");
+            if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
         }
 
         function showSlide(index) {
-            if (!currentProject || !projectImages[currentProject]) return;
-            let folder = `img/${currentProject.replace(/_/g, '-')}/`;
-            const file = projectImages[currentProject][index];
-            document.getElementById("projectModalImg").src = folder + file;
-            document.getElementById("projectModalImg").alt = `${currentProject} image ${index + 1}`;
+            const images = projectImages[currentProject];
+            if (!images) return;
+            const folder = `img/${currentProject.replace(/_/g, '-')}/`;
+            modalImg.src = folder + images[index];
+            modalImg.alt = `${currentLabel} screenshot ${index + 1} of ${images.length}`;
         }
 
         function changeSlide(step) {
-            if (!currentProject || !projectImages[currentProject]) return;
-            const total = projectImages[currentProject].length;
-            currentIndex = (currentIndex + step + total) % total;
+            const images = projectImages[currentProject];
+            if (!images) return;
+            currentIndex = (currentIndex + step + images.length) % images.length;
             showSlide(currentIndex);
         }
 
-        // keyboard navigation for modal
+        // Gallery triggers are list items and headings: make them reachable and
+        // operable from the keyboard, like buttons.
+        document.querySelectorAll(".clickable[onclick]").forEach(el => {
+            el.setAttribute("role", "button");
+            el.setAttribute("tabindex", "0");
+            el.setAttribute("aria-haspopup", "dialog");
+            el.addEventListener("keydown", e => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    el.click();
+                }
+            });
+        });
+
+        // Keyboard handling while the gallery is open
         document.addEventListener("keydown", function (e) {
-            const modalVisible = document.getElementById("projectModal").style.display === "block";
-            if (!modalVisible) return;
+            if (modal.style.display !== "block") return;
             if (e.key === "ArrowLeft") changeSlide(-1);
             if (e.key === "ArrowRight") changeSlide(1);
             if (e.key === "Escape") closeProjectModal();
+            if (e.key === "Tab") {
+                // keep focus inside the dialog
+                const focusable = [...modal.querySelectorAll("button")].filter(b => !b.hidden);
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
         });
 
-        // Close modal when clicking outside image
-        window.addEventListener("click", (e) => {
-            const modal = document.getElementById("projectModal");
-            if (!modal) return;
+        // Close when clicking outside the image
+        modal.addEventListener("click", (e) => {
             if (e.target === modal) closeProjectModal();
         });
 
-        // Prevent scroll behind modal on mobile
-        const modal = document.getElementById("projectModal");
-        if (modal) {
-            modal.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
-        }
+        // Prevent scroll behind the modal
+        modal.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
     </script>
 </body>
 
