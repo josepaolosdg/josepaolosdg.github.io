@@ -1,1296 +1,773 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Jose Paolo de Guzman | Senior Web Developer</title>
-    <meta name="description"
-        content="Jose Paolo de Guzman: Senior Web Developer with 10+ years building enterprise systems, backend APIs, integrations, automation and AI-powered workflows.">
-    <link rel="canonical" href="https://josepaolosdg.github.io/">
-    <meta name="theme-color" content="#0b0b0d">
-    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-
-    <!-- Social sharing -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://josepaolosdg.github.io/">
-    <meta property="og:title" content="Jose Paolo de Guzman | Senior Web Developer">
-    <meta property="og:description"
-        content="10+ years building enterprise systems, backend APIs, integrations, automation and AI-powered workflows.">
-    <meta property="og:image" content="https://josepaolosdg.github.io/profile.png">
-    <meta name="twitter:card" content="summary">
-
-    <!-- Fonts & icons -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <style>
-        :root {
-            --bg: #0b0b0d;
-            /* main background */
-            --panel: #0f1113;
-            /* main content panel */
-            --muted: #9aa4af;
-            /* secondary text */
-            --white: #e6eef6;
-            /* main text */
-            --accent: #7df0ff;
-            /* neon accent (cyan) */
-            --accent-2: #9b8cff;
-            /* secondary neon (subtle purple) */
-            --glass: rgba(255, 255, 255, 0.03);
-            --card: rgba(255, 255, 255, 0.02);
-            --shadow: rgba(5, 8, 12, 0.8);
-            --sidebar-w: 300px;
-            --radius: 12px;
-        }
-
-        /* Reset */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html,
-        body {
-            height: 100%;
-        }
-
-        body {
-            background: radial-gradient(1200px 600px at 10% 10%, rgba(125, 240, 255, 0.03), transparent 6%),
-                radial-gradient(900px 500px at 90% 90%, rgba(155, 140, 255, 0.03), transparent 8%),
-                var(--bg);
-            color: var(--white);
-            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            line-height: 1.6;
-            overflow: hidden;
-            /* keep split layout tidy */
-        }
-
-        /* Split layout */
-        .app {
-            display: grid;
-            grid-template-columns: var(--sidebar-w) 1fr;
-            height: 100vh;
-        }
-
-        /* Sidebar */
-        aside.sidebar {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
-            padding: 28px 20px;
-            border-right: 1px solid rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(6px);
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .brand {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .avatar {
-            width: 56px;
-            height: 56px;
-            border-radius: 12px;
-            overflow: hidden;
-            flex-shrink: 0;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            display: inline-block;
-        }
-
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .brand h1 {
-            font-family: Orbitron, Inter, sans-serif;
-            font-size: 16px;
-            letter-spacing: 0.6px;
-            color: var(--white);
-            margin: 0;
-            line-height: 1;
-        }
-
-        .brand p {
-            margin: 0;
-            font-size: 12px;
-            color: var(--muted);
-        }
-
-        /* neon accent bar */
-        .accent-bar {
-            width: 4px;
-            background: linear-gradient(to bottom, var(--accent), var(--accent-2));
-            border-radius: 8px;
-            height: 72px;
-            align-self: flex-start;
-            box-shadow: 0 6px 20px rgba(125, 240, 255, 0.06), 0 2px 8px rgba(155, 140, 255, 0.03);
-        }
-
-        /* nav */
-        nav.main-nav {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 6px;
-        }
-
-        nav a {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            padding: 10px 12px;
-            color: var(--muted);
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 14px;
-            transition: all 180ms ease;
-        }
-
-        nav a i {
-            width: 18px;
-            text-align: center;
-            color: var(--accent);
-            font-size: 12px;
-            opacity: 0.9;
-        }
-
-        nav a:hover {
-            color: var(--white);
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
-            transform: translateX(6px);
-        }
-
-        nav a.active {
-            color: var(--white);
-            background: linear-gradient(90deg, rgba(125, 240, 255, 0.04), rgba(155, 140, 255, 0.02));
-            box-shadow: 0 6px 30px rgba(125, 240, 255, 0.02);
-            transform: none;
-        }
-
-        /* compact info + links */
-        .sidebar-footer {
-            margin-top: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .socials {
-            display: flex;
-            gap: 10px;
-        }
-
-        .socials a {
-            width: 36px;
-            height: 36px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 9px;
-            background: var(--card);
-            color: var(--muted);
-            border: 1px solid rgba(255, 255, 255, 0.02);
-            transition: transform 140ms ease, color 140ms;
-        }
-
-        .socials a:hover {
-            transform: translateY(-4px);
-            color: var(--accent);
-            box-shadow: 0 8px 24px rgba(125, 240, 255, 0.03);
-        }
-
-        .cta {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            padding: 10px;
-            border-radius: 10px;
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
-            border: 1px solid rgba(255, 255, 255, 0.02);
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .cta strong {
-            color: var(--white);
-            font-weight: 700;
-        }
-
-        /* Main content area */
-        main.content {
-            padding: 36px 48px;
-            overflow-y: auto;
-            position: relative;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.002), transparent 40%), var(--panel);
-        }
-
-        /* content wrapper width */
-        .content-inner {
-            max-width: 980px;
-            margin: 0 auto 80px auto;
-        }
-
-        /* section container / cards */
-        section.card {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
-            border-radius: var(--radius);
-            padding: 22px;
-            margin-bottom: 26px;
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            box-shadow: 0 8px 30px rgba(2, 4, 8, 0.5);
-            transform-origin: left center;
-            transition: transform .45s cubic-bezier(.2, .9, .2, 1), opacity .45s;
-            opacity: 0;
-            transform: translateY(18px) scale(.995);
-        }
-
-        section.card.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        section.card h2 {
-            font-family: Orbitron, Inter, sans-serif;
-            font-size: 20px;
-            margin-bottom: 8px;
-            color: var(--white);
-            letter-spacing: 0.6px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        /* small neon title underline */
-        section.card h2:after {
-            content: "";
-            display: inline-block;
-            height: 6px;
-            width: 60px;
-            border-radius: 4px;
-            margin-left: 12px;
-            background: linear-gradient(90deg, var(--accent), var(--accent-2));
-            opacity: 0.16;
-        }
-
-        section.card p {
-            color: var(--muted);
-            font-size: 15px;
-            margin-top: 6px;
-        }
-
-        /* Skills grid (cards) */
-        .skills-grid {
-            margin-top: 14px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 12px;
-        }
-
-        .skill-card {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(255, 255, 255, 0.01));
-            padding: 14px;
-            border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.02);
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            transition: transform .18s ease, box-shadow .18s ease;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 18px 40px rgba(2, 6, 10, 0.7);
-        }
-
-        .skill-card i,
-        .skill-card img {
-            font-size: 20px;
-            width: 44px;
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            color: var(--accent);
-            background: linear-gradient(180deg, rgba(125, 240, 255, 0.025), rgba(155, 140, 255, 0.02));
-            border: 1px solid rgba(255, 255, 255, 0.02);
-        }
-
-        .skill-name {
-            font-weight: 700;
-            color: var(--white);
-            font-size: 14px;
-        }
-
-        /* project lists */
-        .project-group {
-            margin-top: 12px;
-        }
-
-        .project-group h3 {
-            margin: 0 0 8px 0;
-            font-size: 15px;
-            color: var(--white);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .project-group ul {
-            margin-left: 16px;
-            color: var(--muted);
-        }
-
-        .project-group li {
-            margin-bottom: 8px;
-            cursor: default;
-        }
-
-        .integration-icons {
-            margin-top: 10px;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .integration-icons img {
-            height: 32px;
-            opacity: 0.95;
-            filter: grayscale(0.25) contrast(0.9);
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.01);
-            padding: 4px;
-        }
-
-        /* icon stand-in where no logo file is available */
-        .integration-icons .logo-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.01);
-            color: var(--accent);
-            font-size: 18px;
-        }
-
-        /* codes / inline badges */
-        code {
-            background: rgba(255, 255, 255, 0.02);
-            padding: 4px 8px;
-            border-radius: 6px;
-            color: var(--white);
-            font-weight: 600;
-            font-size: 13px;
-        }
-
-        /* Contact */
-        #contact a {
-            color: var(--accent);
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        footer.small {
-            text-align: center;
-            color: var(--muted);
-            font-size: 13px;
-            margin-top: 18px;
-        }
-
-        /* CLICKABLE CLASS (matches nav-link behavior) */
-        .clickable {
-            cursor: pointer !important;
-            color: var(--muted);
-            transition: all 180ms ease;
-            border-radius: 10px;
-            padding: 4px 6px;
-        }
-
-        .clickable:hover {
-            color: var(--white);
-            background: linear-gradient(
-                90deg,
-                rgba(255,255,255,0.02),
-                rgba(255,255,255,0.01)
-            );
-            transform: translateX(6px);
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            :root {
-                --sidebar-w: 86px;
-            }
-
-            /* narrower side on tablet */
-            .brand h1 {
-                display: none;
-            }
-
-            .brand p {
-                display: none;
-            }
-
-            nav a span {
-                display: none;
-            }
-
-            /* hide link text to save space */
-            nav a {
-                justify-content: center;
-                padding: 10px;
-            }
-
-            aside.sidebar {
-                padding: 16px 10px;
-                gap: 10px;
-            }
-
-            .accent-bar {
-                display: none;
-            }
-
-            .cta {
-                display: none;
-            }
-        }
-
-        @media (max-width:700px) {
-            .app {
-                grid-template-columns: 1fr;
-            }
-
-            /* collapse to single column */
-            aside.sidebar {
-                position: fixed;
-                left: 0;
-                right: 0;
-                top: 0;
-                height: 64px;
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                padding: 10px 14px;
-                z-index: 40;
-                border-right: none;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-                background: var(--bg);
-            }
-
-            /* top bar: avatar on the left, nav icons in one row on the right */
-            .brand {
-                margin-bottom: 0;
-            }
-
-            .avatar {
-                width: 40px;
-                height: 40px;
-                border-radius: 10px;
-            }
-
-            nav.main-nav {
-                flex-direction: row;
-                gap: 2px;
-                margin-top: 0;
-            }
-
-            nav a {
-                padding: 10px 9px;
-            }
-
-            nav a:hover {
-                transform: none;
-            }
-
-            main.content {
-                padding: 84px 20px 48px 20px;
-                overflow-y: auto;
-                height: 100vh;
-            }
-
-            .sidebar-footer {
-                display: none;
-            }
-
-            .content-inner {
-                padding-top: 6px;
-            }
-
-            section.card {
-                margin-bottom: 18px;
-            }
-        }
-
-        /* small helper for subtle separators */
-        .muted-line {
-            height: 1px;
-            background: rgba(255, 255, 255, 0.02);
-            margin: 12px 0;
-            border-radius: 6px;
-        }
-
-        /* ===== PROJECT DESCRIPTIONS ===== */
-        .project-desc {
-            margin: 4px 0 14px 0;
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.55;
-        }
-
-        /* ===== PROJECT MODAL ===== */
-        .project-modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            padding-top: 80px;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(4px);
-        }
-
-        .modal-image {
-            margin: auto;
-            display: block;
-            max-width: 90%;
-            max-height: 80vh;
-            border-radius: 10px;
-            box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 25px;
-            right: 40px;
-            font-size: 30px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: .2s;
-            padding: 0px 10px;
-        }
-
-        .prev,
-        .next {
-            cursor: pointer;
-            position: absolute;
-            top: 50%;
-            padding: 20px;
-            font-weight: bold;
-            user-select: none;
-            transition: 0.3s;
-        }
-
-        .prev {
-            left: 20px;
-        }
-
-        .next {
-            right: 20px;
-        }
-
-        .prev:hover,
-        .next:hover {
-            color: var(--accent);
-        }
-
-        /* small view-gallery button next to group headings */
-        .view-gallery-btn {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-            color: var(--muted);
-            padding: 6px 9px;
-            border-radius: 8px;
-            font-size: 13px;
-            cursor: pointer;
-            transition: transform .12s ease, color .12s;
-        }
-
-        .view-gallery-btn:hover {
-            transform: translateY(-3px);
-            color: var(--accent);
-            border-color: rgba(125, 240, 255, 0.06);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jose Paolo de Guzman | Senior Web Developer · AI Automation</title>
+  <meta name="description" content="Senior Web Developer with 10+ years building enterprise systems, backend APIs, integrations, automation and AI-powered workflows.">
+  <link rel="canonical" href="https://josepaolosdg.github.io/">
+  <meta name="theme-color" content="#050a18">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://josepaolosdg.github.io/">
+  <meta property="og:title" content="Jose Paolo de Guzman | Senior Web Developer · AI Automation">
+  <meta property="og:description" content="10+ years building enterprise systems, backend APIs, integrations, automation and AI-powered workflows.">
+  <meta property="og:image" content="https://josepaolosdg.github.io/profile.png">
+  <meta name="twitter:card" content="summary">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preload" href="assets/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <script type="module" src="assets/js/main.js"></script>
 </head>
-
 <body>
-    <div class="app">
+  <!-- Icon sprite -->
+  <svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-down" viewBox="0 0 16 16"><path d="M8 2v12m0 0 5-5m-5 5L3 9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2v9m0 0 4-4m-4 4L4 7M2.5 14h11" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-images" viewBox="0 0 16 16"><path d="M2.5 4.5h9v8h-9zM4.5 2.5h9v8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m3 11.5 3-3 2 2 1.5-1.5 2 2" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-weather" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><path d="M9 2v1.5M3 8h1.5M4.8 3.8l1 1M13.2 3.8l-1 1"/><path d="M8 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.6A2.8 2.8 0 0 0 8 20Z"/></g></symbol>
+  </svg>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar" aria-label="Main sidebar">
-            <div class="brand" title="Jose Paolo de Guzman">
-                <div class="avatar"><img src="profile.png" alt="Jose Paolo"></div>
-                <div>
-                    <h1>Jose Paolo</h1>
-                    <p>Senior Web Developer</p>
-                </div>
-            </div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-            <div style="display:flex; gap:12px; align-items:flex-start;">
-                <div class="accent-bar" aria-hidden="true"></div>
-                <nav class="main-nav" id="sidebarNav" aria-label="Primary navigation">
-                    <a href="#about" class="nav-link active" aria-label="About"><i class="fas fa-user"></i><span>About</span></a>
-                    <a href="#skills" class="nav-link" aria-label="Skills"><i class="fas fa-code"></i><span>Skills</span></a>
-                    <a href="#automation" class="nav-link" aria-label="Automation"><i class="fas fa-robot"></i><span>Automation</span></a>
-                    <a href="#projects" class="nav-link" aria-label="Projects"><i class="fas fa-briefcase"></i><span>Projects</span></a>
-                    <a href="#workflows" class="nav-link" aria-label="Workflows"><i
-                            class="fas fa-project-diagram"></i><span>Workflows</span></a>
-                    <a href="#contact" class="nav-link" aria-label="Contact"><i class="fas fa-envelope"></i><span>Contact</span></a>
-                </nav>
-            </div>
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Jose Paolo de Guzman, back to top">
+        <span class="brand__mark" aria-hidden="true">JP</span>
+        <span class="brand__name" aria-hidden="true">Jose Paolo de Guzman</span>
+      </a>
 
-            <div class="sidebar-footer">
-                <div class="socials" aria-hidden="false">
-                    <a href="mailto:pao.fortress@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.linkedin.com/in/paolo-dg-3a6963109" target="_blank" rel="noopener"
-                        title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                </div>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#capabilities" data-nav-link><span>01</span>Capabilities</a></li>
+          <li><a class="site-nav__link" href="#work" data-nav-link><span>02</span>Work</a></li>
+          <li><a class="site-nav__link" href="#lab" data-nav-link><span>03</span>Automation Lab</a></li>
+          <li><a class="site-nav__link" href="#contact" data-nav-link><span>04</span>Contact</a></li>
+        </ul>
+        <a class="btn btn--ghost btn--sm header-cv" href="assets/cv/jose-paolo-de-guzman-cv.pdf" download>
+          CV <svg class="btn__icon" aria-hidden="true"><use href="#i-download"/></svg>
+        </a>
+      </nav>
 
-                <div class="muted-line" role="presentation"></div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+        Menu <span class="menu-toggle__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
 
-                <div class="cta" title="Short intro">
-                    <div style="flex:1">
-                        <div style="font-size:13px; color:var(--muted)">Location</div>
-                        <div style="font-weight:700; color:var(--white); font-size:13px">Philippines</div>
-                    </div>
-                </div>
-            </div>
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+    <div class="mobile-menu__top">
+      <a class="brand" href="#top" data-menu-link aria-label="Back to top">
+        <span class="brand__mark" aria-hidden="true">JP</span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-close>
+        Close <svg width="16" height="16" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-menu__list">
+      <li><a href="#capabilities" data-menu-link><span>01</span>Capabilities</a></li>
+      <li><a href="#work" data-menu-link><span>02</span>Work</a></li>
+      <li><a href="#lab" data-menu-link><span>03</span>Automation Lab</a></li>
+      <li><a href="#contact" data-menu-link><span>04</span>Contact</a></li>
+    </ul>
+    <div class="mobile-menu__footer">
+      <a href="mailto:pao.fortress@gmail.com">pao.fortress@gmail.com</a>
+      <a href="https://www.linkedin.com/in/paolo-dg-3a6963109" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="assets/cv/jose-paolo-de-guzman-cv.pdf" download>Download CV (PDF)</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <canvas class="hero__field" aria-hidden="true"></canvas>
+
+      <div class="hero__inner">
+        <p class="hero__index">Portfolio · Based in the Philippines</p>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line"><span>Jose Paolo</span></span>
+          <span class="hero__line hero__line--accent"><span>de Guzman</span></span>
+        </h1>
+
+        <div class="hero__intro">
+          <p class="hero__role"><span class="nowrap">Senior Web Developer</span><span class="sep" aria-hidden="true">·</span><span class="visually-hidden">,</span> <span class="nowrap">AI Automation</span></p>
+          <p class="hero__lede">10+ years building enterprise systems, backend APIs, integrations and automation for clients in Australia and the Philippines.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#work">
+              View work <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="assets/cv/jose-paolo-de-guzman-cv.pdf" download>
+              Download CV <span class="btn__meta">PDF</span>
+              <svg class="btn__icon" aria-hidden="true"><use href="#i-download"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero__readout" aria-label="What I build">
+          <ul class="capabilities-mini">
+            <li><span>01</span>Enterprise systems</li>
+            <li><span>02</span>APIs &amp; integrations</li>
+            <li><span>03</span>Automation &amp; AI</li>
+          </ul>
+          <p class="now-building">
+            <span class="pulse" aria-hidden="true"></span>
+            <span><strong>Now building</strong>A dashboard web app ingesting Gmail, ServiceM8, Xero and Dialpad data through n8n.</span>
+          </p>
         </aside>
+      </div>
 
-        <!-- MAIN CONTENT -->
-        <main class="content" id="mainContent" tabindex="0">
-            <div class="content-inner">
+      <a class="hero__cue" href="#now" aria-label="Scroll to Now building">
+        Scroll
+        <span class="hero__cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
 
-                <!-- ABOUT -->
-                <section id="about" class="card">
-                    <h2>About Me</h2>
-                    <p>I’m a full-stack developer with over 10 years of experience building enterprise systems,
-                        automations, and backend APIs for clients in Australia and the Philippines.</p>
-                </section>
+    <!-- ============================== NOW BUILDING ============================== -->
+    <section class="section now" id="now" aria-labelledby="now-title">
+      <div class="container">
+        <div class="now__layout">
+          <div class="now__copy">
+            <p class="section-head__index">Now building</p>
+            <h2 class="now__title" id="now-title">One dashboard, four platforms.</h2>
+            <p class="now__text">A dashboard web app that ingests data from Gmail, ServiceM8, Xero and Dialpad, using n8n for the ingestion workflows.</p>
+          </div>
 
-                <!-- SKILLS -->
-                <section id="skills" class="card">
-                    <h2>Skills</h2>
-                    <div class="skills-grid">
-                        <div class="skill-card"><i class="fab fa-php" aria-hidden="true"></i>
-                            <div>
-                                <div class="skill-name">PHP</div>
-                            </div>
-                        </div>
-                        <div class="skill-card"><i class="fab fa-js-square" aria-hidden="true"></i>
-                            <div>
-                                <div class="skill-name">JavaScript</div>
-                            </div>
-                        </div>
-                        <div class="skill-card"><i class="fab fa-python" aria-hidden="true"></i>
-                            <div>
-                                <div class="skill-name">Python</div>
-                            </div>
-                        </div>
-                        <div class="skill-card"><i class="fas fa-database" aria-hidden="true"></i>
-                            <div>
-                                <div class="skill-name">SQL / MySQL</div>
-                            </div>
-                        </div>
-                        <div class="skill-card"><i class="fab fa-laravel" aria-hidden="true"></i>
-                            <div>
-                                <div class="skill-name">Laravel</div>
-                            </div>
-                        </div>
-                        <div class="skill-card"><i class="fas fa-cubes" aria-hidden="true"></i>
-                            <div>
-                                <div class="skill-name">CodeIgniter</div>
-                            </div>
-                        </div>
-                        <div class="skill-card"><i class="fas fa-cloud" aria-hidden="true"></i>
-                            <div>
-                                <div class="skill-name">Cloud Vision / AWS</div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- AUTOMATION -->
-                <section id="automation" class="card">
-                    <h2>Automation Tools</h2>
-                    <div class="skills-grid">
-                        <div class="skill-card">
-                            <img src="assets/img/logos/n8n.svg" alt="n8n">
-                            <div>
-                                <div class="skill-name">n8n (Open Source Automation)</div>
-                            </div>
-                        </div>
-                        <div class="skill-card">
-                            <img src="assets/img/logos/power-automate.svg"
-                                alt="Power Automate">
-                            <div>
-                                <div class="skill-name">Microsoft Power Automate</div>
-                            </div>
-                        </div>
-                        <div class="skill-card"><i class="fas fa-robot" aria-hidden="true"></i>
-                            <div>
-                                <div class="skill-name">Puppeteer (Node.js)</div>
-                            </div>
-                        </div>
-                        <div class="skill-card"><i class="fas fa-robot" aria-hidden="true"></i>
-                            <div>
-                                <div class="skill-name">Playwright (Node.js / Python)</div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- PROJECTS -->
-                <section id="projects" class="card">
-                    <h2>Featured Projects</h2>
-
-                    <div class="project-group">
-                        <h3>Fortress Tech and Creative Solutions (2022–2025)</h3>
-                        <p class="project-desc">
-                            Led the company's technology strategy and development initiatives, coordinating with cross-functional teams to deliver scalable software solutions, improve internal business processes, and establish development standards and best practices.
-                        </p>
-                        <ul>
-                            <li>
-                                <strong>Head of Development:</strong> Oversaw the company's overall technology strategy, leading software development, implementation, and continuous improvement of digital systems while establishing technical standards and practices for long-term scalability and maintainability.
-                            </li>
-                            <li>
-                                <strong>Biometrics Integration:</strong> Integrated biometric hardware into custom software using vendor SDKs, supporting both manual and automated synchronization of employee attendance records with the internal HR system.
-                                <br>
-                                <em>Tech: .NET, MySQL, Git, Windows Server</em>
-                            </li>
-                            <li>
-                                <strong>HR System:</strong> Developed an internal HR management system covering employee onboarding, annual performance reviews, AMR requests, project monitoring, and employee time tracking to help monitor project efficiency and workforce activities.
-                                <br>
-                                <em>Tech: PHP (Laravel), MySQL</em>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="project-group">
-                        <h3>Microsourcing (2020–2022)</h3>
-                        <p class="project-desc">
-                            A suite of enterprise tools built for an Australian accounting firm, including medical
-                            benchmarks,
-                            data warehouse integrations, and automation bots that streamline business operations.
-                        </p>
-                        <ul>
-                            <li class="clickable" onclick="openProjectGallery('amb')"><strong>Medical Benchmarks Tool:</strong> Laravel
-                                app used by Australian practices to evaluate financial and operational benchmarks,
-                                providing automated insights and performance tracking.</li>
-                            <li class="clickable" onclick="openProjectGallery('xero')"><strong>Xero App:</strong> Backend service
-                                consolidating Xero & HubSpot data into a centralized data warehouse for reporting and
-                                analytics.</li>
-                            <li><strong>Automation Bots:</strong> Headless
-                                Puppeteer/Playwright bots to automate repetitive tasks such as data extraction,
-                                scheduled scraping, and file processing.</li>
-                            <li class="clickable" onclick="openProjectGallery('ai_invoice_parser')"><strong>AI Invoice Workflow:</strong> Power Automate & AI integration for invoice
-                                parsing and storing structured invoice data.</li>
-                            <li class="clickable" onclick="openProjectGallery('client_onboarding_power_automate')"><strong>Client Intake AI Agent:</strong> Internal AI agent for lead intake integrated
-                                with Power Automate.</li>
-                        </ul>
-                    </div>
-
-                    <div class="project-group">
-                        <h3>Clearmind (2015–2020)</h3>
-                        <p class="project-desc">
-                            Developed enterprise-level systems ranging from hospital backends to E-KYC identity
-                            verification,
-                            POS analytics, telecom field automation, and nationwide inventory tools across multiple
-                            industries.
-                        </p>
-
-                        <div class="project-subgroup">
-                            <h4 style="margin:8px 0 6px 0; color:var(--muted); font-size:13px;">Key projects</h4>
-                            <ul>
-                                <li class="clickable" onclick="openProjectGallery('mytmc')"><strong>MyTMC:</strong> Hospital backend for
-                                    managing patient records and operations (Laravel + MSSQL).</li>
-                                <li class="clickable" onclick="openProjectGallery('ekyc')"><strong>E-KYC:</strong> Digital identity
-                                    verification platform using AWS Rekognition & Google Cloud Vision.</li>
-                                <li class="clickable" onclick="openProjectGallery('globe')"><strong>Globe Telecom – Sales Force
-                                        Automation:</strong> Field sales enablement and activity tracking tool.</li>
-                                <li><strong>Go Salad – POS
-                                        Reporting:</strong> Centralized sales & inventory reporting for franchise
-                                    outlets.</li>
-                                <li><strong>Apollo Plus (Pharma
-                                        Ordering):</strong> Ordering, stock monitoring, and inventory management system
-                                    for pharmacies.</li>
-                                <li><strong>USSC Rewards:</strong>
-                                    Loyalty & inventory integration with USSC API.</li>
-                                <li><strong>USSC Branch
-                                        Checklist:</strong> Branch audit and compliance tool with mobile API support.
-                                </li>
-                                <li><strong>Pay1st:</strong> Digital
-                                    payments backend for wallet & transaction processing.</li>
-                                <li><strong>USSC Branch
-                                        Locator:</strong> Public branch finder and status tool.</li>
-                                <li><strong>ABS-CBN Weather
-                                        System:</strong> Weather dashboard and reporting tool built with Laravel +
-                                    AngularJS and multi-source integrations.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="project-group">
-                        <h3>Freelance Projects</h3>
-                        <ul>
-                            <li class="clickable" onclick="openProjectGallery('philconstruct')"><strong>Philconstruct:</strong> Exhibitor
-                                registration backend, QR scanning, booth navigation and visitor tracking for large
-                                construction expos.</li>
-                            <li class="clickable" onclick="openProjectGallery('pasabuy')"><strong>Pasabuy / Pabili:</strong> Logistics &
-                                ordering platform—backend APIs and user flows for on-demand purchases and rider
-                                interactions.</li>
-                        </ul>
-                    </div>
-                </section>
-
-                <!-- WORKFLOWS -->
-                <section id="workflows" class="card">
-                    <h2>Automation Workflows</h2>
-
-                    <div class="project-group">
-                        <h3 class="clickable" onclick="openProjectGallery('client_onboarding_n8n')">Client Onboarding
-                            (n8n + QuickBooks + Airtable + Slack)</h3>
-                        <p>This workflow automates the client onboarding process end-to-end:</p>
-                        <ul style="list-style: circle; margin-left: 1.2rem;">
-                            <li>Triggered by HubSpot Webhook on new lead submission</li>
-                            <li>Creates a QuickBooks Customer record</li>
-                            <li>Generates a client folder in Google Drive</li>
-                            <li>Logs details into Airtable (“Client Onboarding Log”)</li>
-                            <li>Sends notification to Slack <code>#all-demo</code> channel</li>
-                            <li>Error handling: Sends Slack alerts + logs errors in Airtable</li>
-                        </ul>
-                        <p><strong>Tech Stack:</strong> n8n, QuickBooks API, Google Drive API, Airtable API, Slack API
-                        </p>
-                        <div class="integration-icons">
-                            <img src="assets/img/logos/n8n.svg" alt="n8n">
-                            <img src="assets/img/logos/quickbooks.svg"
-                                alt="QuickBooks">
-                            <img src="assets/img/logos/airtable.svg"
-                                alt="Airtable">
-                            <img src="assets/img/logos/slack.svg"
-                                alt="Slack">
-                        </div>
-
-                        <!-- <p style="margin-top:0.5rem;">
-              <a href="https://airtable.com/appsy11UkQJwwc7n5" target="_blank" style="color:var(--accent); font-weight:700;">View Airtable Log</a> ·
-              <a href="https://drive.google.com/drive/folders/1VsxMP7lFQX88mVesc0a6ZAf3QJnHvqZv" target="_blank" style="color:var(--accent); font-weight:700;">View Google Drive Folder</a>
-            </p> -->
-                    </div>
-
-                    <div class="project-group">
-                        <h3 class="clickable" onclick="openProjectGallery('ai_invoice_parser')">AI Invoice Workflow
-                            (Power Automate + AI Builder)</h3>
-                        <p>This workflow automates invoice extraction and data processing from client emails.</p>
-                        <ul style="list-style: circle; margin-left: 1.2rem;">
-                            <li>Triggered when a new email arrives in the shared client inbox</li>
-                            <li>Checks if the email contains a valid invoice PDF attachment</li>
-                            <li>Uses <strong>AI Builder</strong> to analyze and extract structured invoice data:
-                                <ul style="margin-left: 1.2rem; list-style: square;">
-                                    <li>Invoice number</li>
-                                    <li>Invoice date</li>
-                                    <li>Vendor name</li>
-                                    <li>Total amount</li>
-                                    <li>Line item details</li>
-                                </ul>
-                            </li>
-                            <li>Validates extracted data for completeness and consistency</li>
-                            <li>Pushes parsed invoice data into the <strong>Data Warehouse</strong> for reporting and
-                                financial reconciliation</li>
-                            <li>Logs each processed file and result for audit and tracking</li>
-                        </ul>
-                        <p><strong>Tech Stack:</strong> Microsoft Power Automate, AI Builder, Outlook, SQL Data
-                            Warehouse, Power BI</p>
-                        <div class="integration-icons">
-                            <img src="assets/img/logos/power-automate.svg"
-                                alt="Power Automate">
-                            <img src="assets/img/logos/outlook.svg"
-                                alt="Outlook">
-                            <img src="assets/img/logos/ai-builder.svg"
-                                alt="AI Builder">
-                            <img src="assets/img/logos/database.svg"
-                                alt="Data Warehouse">
-                        </div>
-                    </div>
-
-                    <div class="project-group">
-                        <h3 class="clickable" onclick="openProjectGallery('ai_email_task_extractor')">AI Email Task
-                            Extractor (Power Automate + AI Builder + Microsoft Teams)</h3>
-                        <p>This workflow uses AI to identify and extract actionable tasks from incoming emails and
-                            automatically notify the team.</p>
-                        <ul style="list-style: circle; margin-left: 1.2rem;">
-                            <li>Triggered when a new email arrives in the shared or monitored inbox</li>
-                            <li>AI Builder model analyzes the email content to determine if it contains a task</li>
-                            <li>If the email <strong>is a task</strong>:
-                                <ul style="margin-left: 1.2rem; list-style: square;">
-                                    <li>Extracts <strong>Task Name</strong> and <strong>Task Category</strong></li>
-                                    <li>Detects <strong>Target Date</strong> if mentioned</li>
-                                    <li>Generates a concise <strong>Task Description</strong> based on the email body
-                                    </li>
-                                    <li>Logs all extracted task details into the shared <strong>Task List File</strong>
-                                        (Excel, SharePoint, or Data Warehouse)</li>
-                                    <li>Sends a <strong>notification to Microsoft Teams</strong> announcing the new task
-                                    </li>
-                                </ul>
-                            </li>
-                            <li>If the email <strong>does not contain a task</strong>, the workflow ignores it and
-                                performs no action</li>
-                            <li>Includes error handling to log any failed extractions or Teams notifications</li>
-                        </ul>
-                        <p><strong>Tech Stack:</strong> Microsoft Power Automate, AI Builder, Outlook, Microsoft Teams,
-                            Excel / SharePoint</p>
-                        <div class="integration-icons">
-                            <img src="assets/img/logos/power-automate.svg"
-                                alt="Power Automate">
-                            <img src="assets/img/logos/outlook.svg"
-                                alt="Outlook">
-                            <img src="assets/img/logos/ai-builder.svg"
-                                alt="AI Builder">
-                            <img src="assets/img/logos/teams.png"
-                                alt="Microsoft Teams">
-                        </div>
-
-                        <!-- <p style="margin-top:0.5rem;">
-              <a href="#" style="color:var(--accent); font-weight:700;">View Workflow Summary (coming soon)</a>
-            </p> -->
-                    </div>
-
-                    <div class="project-group">
-                        <h3 class="clickable" onclick="openProjectGallery('fb_approval_posting')">FB Scheduled Post (n8n
-                            + Gmail + Google Sheets + Facebook Graph API)</h3>
-                        <p>This workflow automates the process of posting approved social media content to a Facebook
-                            Page after email approval.</p>
-                        <ul style="list-style: circle; margin-left: 1.2rem;">
-                            <li>Triggered when a content approval email is received in Gmail with a specific subject
-                            </li>
-                            <li>Parses the email content and extracts a <strong>Post Token</strong> to identify the
-                                related record in Google Sheets</li>
-                            <li>Checks if the email body contains the keyword <strong>“approved”</strong></li>
-                            <li>If approved:
-                                <ul style="margin-left: 1.2rem; list-style: square;">
-                                    <li>Fetches the corresponding post details (message, image URL, post date) from the
-                                        Google Sheet</li>
-                                    <li>Schedules an image post to the linked Facebook Page using the <strong>Facebook
-                                            Graph API</strong></li>
-                                    <li>Updates the post’s <strong>Status</strong> column in Google Sheets to “Approved”
-                                    </li>
-                                </ul>
-                            </li>
-                            <li>If the post is not approved, the workflow stops and performs no action</li>
-                            <li>Maintains complete audit tracking within Google Sheets</li>
-                        </ul>
-                        <p><strong>Tech Stack:</strong> n8n, Gmail API, Google Sheets API, Facebook Graph API</p>
-                        <div class="integration-icons">
-                            <img src="assets/img/logos/n8n.svg" alt="n8n">
-                            <img src="assets/img/logos/gmail.svg"
-                                alt="Gmail">
-                            <img src="assets/img/logos/google-sheets.svg"
-                                alt="Google Sheets">
-                            <img src="assets/img/logos/facebook.png"
-                                alt="Facebook">
-                        </div>
-                    </div>
-
-                    <div class="project-group">
-                        <h3 class="clickable" onclick="openProjectGallery('ai_socmed_content_creator')">AI Social Media
-                            Content Creator (n8n + Google Gemini + OpenWeather + Google Sheets + Facebook Graph API)
-                        </h3>
-                        <p>This workflow automatically generates and posts daily AI-created social media content based
-                            on current weather data and inspirational quotes.</p>
-                        <ul style="list-style: circle; margin-left: 1.2rem;">
-                            <li>Runs automatically every morning using a <strong>Schedule Trigger</strong></li>
-                            <li><strong>AI Agent (Google Gemini)</strong> generates a unique 5-word inspirational quote
-                                each day, ensuring it’s never repeated or too similar to previous entries</li>
-                            <li>Stores each new quote in <strong>Google Sheets</strong> with the date and word count
-                            </li>
-                            <li>Fetches real-time weather data from <strong>OpenWeatherMap</strong> for the target
-                                location (e.g., Manila, PH)</li>
-                            <li>Uses AI to:
-                                <ul style="margin-left: 1.2rem; list-style: square;">
-                                    <li>Retrieve or generate a weather-relevant background image</li>
-                                    <li>Create a 17-word weather forecast caption suitable for social posting</li>
-                                </ul>
-                            </li>
-                            <li>Combines the quote, weather info, and image into a composite post design using the
-                                <strong>Imejis Design API</strong></li>
-                            <li>Automatically uploads the generated image and caption to a <strong>Facebook
-                                    Page</strong> via the <strong>Facebook Graph API</strong></li>
-                            <li>Logs every generated quote and image reference in <strong>Google Sheets</strong> for
-                                tracking and reuse prevention</li>
-                        </ul>
-                        <p><strong>Tech Stack:</strong> n8n, Google Gemini (AI), OpenWeatherMap API, Google Sheets API,
-                            Imejis API, Facebook Graph API</p>
-                        <div class="integration-icons">
-                            <img src="assets/img/logos/n8n.svg" alt="n8n">
-                            <img src="assets/img/logos/gemini.svg"
-                                alt="Google Gemini">
-                            <span class="logo-icon" role="img" aria-label="OpenWeather" title="OpenWeather"><i class="fas fa-cloud-sun" aria-hidden="true"></i></span>
-                            <img src="assets/img/logos/google-sheets.svg"
-                                alt="Google Sheets">
-                            <img src="assets/img/logos/facebook.png"
-                                alt="Facebook">
-                        </div>
-                    </div>
-
-                    <div class="project-group">
-                        <h3 class="clickable" onclick="openProjectGallery('ai_receptionist')">AI Receptionist &
-                            Appointment Scheduling (n8n + Vapi + Google Calendar + Airtable)</h3>
-                        <p>
-                            A fully automated voice-based appointment scheduling system powered by Vapi AI.
-                            Handles real-time availability checking, booking, rescheduling, and cancellations using
-                            Google Calendar, while storing structured call and appointment data in Airtable.
-                        </p>
-
-                        <ul style="list-style: circle; margin-left: 1.2rem;">
-                            <li>Exposes n8n webhook endpoints for: <code>/get-slots</code>, <code>/book-slots</code>,
-                                <code>/update-slots</code>, <code>/cancel-slots</code>, and <code>/call-results</code>
-                            </li>
-                            <li>Generates 30-minute availability slots and formats responses for Vapi tool usage</li>
-                            <li>Google Calendar integration: free/busy checks, event creation, updates, and
-                                cancellations</li>
-                            <li>Airtable integration for logging: caller details, booking metadata, timestamps, event
-                                IDs, and workflow results</li>
-                            <li>Timezone-aware scheduling (CST / America/Chicago) with date and phrase normalization
-                            </li>
-                            <li>Error-handling and friendly fallback responses for failed booking actions</li>
-                            <li>Designed for natural voice flows using GPT-5 + ElevenLabs voice synthesis</li>
-                        </ul>
-
-                        <p><strong>Vapi Configuration:</strong></p>
-                        <ul style="list-style: circle; margin-left: 1.2rem;">
-                            <li><strong>Model:</strong> OpenAI GPT-5 (real-time conversational mode)</li>
-                            <li><strong>Voice:</strong> ElevenLabs — <code>eleven_labs_flash_v2</code></li>
-                            <li><strong>Custom Tools:</strong>
-                                <ul style="list-style: square; margin-left: 1.2rem;">
-                                    <li><strong>GetSlots</strong> → Calls n8n <code>/get-slots</code> webhook</li>
-                                    <li><strong>BookSlots</strong> → Calls n8n <code>/book-slots</code> webhook</li>
-                                    <li><strong>UpdateSlots</strong> → Calls n8n <code>/update-slots</code> webhook</li>
-                                    <li><strong>CancelSlots</strong> → Calls n8n <code>/cancel-slots</code> webhook</li>
-                                </ul>
-                            </li>
-                        </ul>
-
-                        <p><strong>Tech Stack:</strong> n8n, Vapi (GPT-5), ElevenLabs, Google Calendar API, Airtable</p>
-
-                        <div class="integration-icons">
-                            <img src="assets/img/logos/n8n.svg" alt="n8n">
-                            <img src="assets/img/logos/vapi.svg" alt="Vapi" style="height:40px;">
-                            <img src="assets/img/logos/google-calendar.svg"
-                                alt="Google Calendar">
-                            <img src="assets/img/logos/airtable.svg"
-                                alt="Airtable">
-                            <img src="assets/img/logos/elevenlabs.png"
-                                alt="ElevenLabs" style="height:40px;">
-                        </div>
-                    </div>
-                </section>
-
-                <!-- CONTACT -->
-                <section id="contact" class="card">
-                    <h2>Contact Me</h2>
-                    <p>Email: <a href="mailto:pao.fortress@gmail.com">pao.fortress@gmail.com</a></p>
-                    <p>LinkedIn: <a href="https://www.linkedin.com/in/paolo-dg-3a6963109?trk=contact-info"
-                            target="_blank" rel="noopener">Pao DG</a></p>
-                    <div class="small muted" style="margin-top:12px; color:var(--muted); font-size:13px;">
-                        Available for contracts, long-term engagements, and technical leadership roles.
-                    </div>
-                </section>
-
-                <div class="footer small">&copy; <span id="copyright-year">2026</span> Jose Paolo de Guzman. All Rights Reserved.</div>
+          <figure class="pipeline" aria-labelledby="pipeline-caption">
+            <ol class="pipeline__sources" aria-label="Data sources">
+              <li><img src="assets/img/logos/gmail.svg" alt="" width="20" height="20">Gmail</li>
+              <li><span class="pipeline__dot" aria-hidden="true"></span>ServiceM8</li>
+              <li><span class="pipeline__dot" aria-hidden="true"></span>Xero</li>
+              <li><span class="pipeline__dot" aria-hidden="true"></span>Dialpad</li>
+            </ol>
+            <div class="pipeline__link" aria-hidden="true"></div>
+            <div class="pipeline__node">
+              <img src="assets/img/logos/n8n.svg" alt="" width="28" height="28">
+              <span class="pipeline__label">Ingestion</span>
+              <strong>n8n workflows</strong>
             </div>
-        </main>
+            <div class="pipeline__link" aria-hidden="true"></div>
+            <div class="pipeline__node pipeline__node--out">
+              <span class="pipeline__label">Output</span>
+              <strong>Dashboard web app</strong>
+            </div>
+            <figcaption id="pipeline-caption">Data flow: four platforms → n8n ingestion → dashboard. The client is confidential.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CAPABILITIES ============================== -->
+    <section class="section capabilities" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-head__index">01 / Capabilities</p>
+          <h2 class="section-head__title" id="capabilities-title">What I build, and the work behind it.</h2>
+          <p class="section-head__intro">Six areas of work, each with the technologies used and the projects that used them.</p>
+        </header>
+
+        <ol class="cap-list">
+          <li class="cap">
+            <span class="cap__num" aria-hidden="true">01</span>
+            <div class="cap__main">
+              <h3 class="cap__title">Enterprise application development</h3>
+              <p class="cap__desc">Internal and client-facing business systems: HR, benchmarking, healthcare, subscription management, ordering and reporting.</p>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Technologies</h4>
+              <ul class="tags"><li>PHP</li><li>Laravel</li><li>CodeIgniter</li><li>JavaScript</li><li>jQuery</li><li>Python (Bottle)</li></ul>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Projects</h4>
+              <ul class="cap__projects">
+                <li><a class="link" href="#work-medical-benchmarks">Medical Benchmarks Platform</a></li>
+                <li><a class="link" href="#work-hr-system">HR System</a></li>
+                <li><a class="link" href="#work-subscriptions">Subscription Management</a></li>
+                <li><a class="link" href="#work-hospital">Hospital Patient App &amp; Backend</a></li>
+                <li><a class="link" href="#work-pharmacy">Pharmacy Ordering &amp; Inventory</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="cap">
+            <span class="cap__num" aria-hidden="true">02</span>
+            <div class="cap__main">
+              <h3 class="cap__title">Backend engineering</h3>
+              <p class="cap__desc">Backends and APIs for web and mobile apps, deployed to and managed on Linux servers and cloud hosting.</p>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Technologies</h4>
+              <ul class="tags"><li>PHP</li><li>Laravel</li><li>Node.js</li><li>REST APIs</li><li>Linux (Ubuntu)</li><li>AWS</li><li>Microsoft Azure</li><li>Git</li><li>Postman</li></ul>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Projects</h4>
+              <ul class="cap__projects">
+                <li><a class="link" href="#work-expo">Construction Expo Registration Platform</a></li>
+                <li><a class="link" href="#work-delivery">On-demand Delivery Platform</a></li>
+                <li><a class="link" href="#work-media-api">Media Mobile App API</a></li>
+                <li><a class="link" href="#work-payments">Digital Payments Backend</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="cap">
+            <span class="cap__num" aria-hidden="true">03</span>
+            <div class="cap__main">
+              <h3 class="cap__title">API &amp; system integration</h3>
+              <p class="cap__desc">Connecting accounting, CRM, messaging, social platforms and hardware so data moves between systems.</p>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Technologies</h4>
+              <ul class="tags"><li>Xero</li><li>HubSpot</li><li>QuickBooks</li><li>NetSuite SuiteQL</li><li>Slack</li><li>Facebook Graph API</li><li>Google APIs</li><li>Microsoft Entra ID</li><li>Vendor SDKs</li></ul>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Projects</h4>
+              <ul class="cap__projects">
+                <li><a class="link" href="#work-data-warehouse">Xero &amp; HubSpot Data Warehouse</a></li>
+                <li><a class="link" href="#work-biometrics">Biometrics Integration</a></li>
+                <li><a class="link" href="#work-loyalty">Loyalty &amp; Rewards Integration</a></li>
+                <li><a class="link" href="#lab-onboarding">Client Onboarding Automation</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="cap">
+            <span class="cap__num" aria-hidden="true">04</span>
+            <div class="cap__main">
+              <h3 class="cap__title">Automation engineering</h3>
+              <p class="cap__desc">Workflow automation and RPA for repetitive business processes, with error handling and audit logging built in.</p>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Technologies</h4>
+              <ul class="tags"><li>n8n</li><li>Power Automate</li><li>Puppeteer</li><li>Playwright</li><li>Node.js</li><li>Python</li></ul>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Projects</h4>
+              <ul class="cap__projects">
+                <li><a class="link" href="#lab-rpa">Automation Suite: 14+ RPA scripts</a></li>
+                <li><a class="link" href="#lab-onboarding">Client Onboarding Automation</a></li>
+                <li><a class="link" href="#lab-fb-scheduler">Facebook Post Scheduler</a></li>
+                <li><a class="link" href="#work-subscriptions">Subscription Management</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="cap">
+            <span class="cap__num" aria-hidden="true">05</span>
+            <div class="cap__main">
+              <h3 class="cap__title">AI-powered solutions</h3>
+              <p class="cap__desc">AI inside working processes: document extraction, email triage, content generation, voice scheduling and identity verification.</p>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Technologies</h4>
+              <ul class="tags"><li>AI Builder</li><li>Google Gemini</li><li>Vapi</li><li>OpenAI GPT-5</li><li>ElevenLabs</li><li>AWS Rekognition</li><li>Google Cloud Vision</li></ul>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Projects</h4>
+              <ul class="cap__projects">
+                <li><a class="link" href="#lab-receptionist">AI Receptionist &amp; Scheduling</a></li>
+                <li><a class="link" href="#lab-invoice">AI Invoice Processing</a></li>
+                <li><a class="link" href="#lab-email-tasks">AI Email Task Extractor</a></li>
+                <li><a class="link" href="#lab-social">AI Social Media Content Creator</a></li>
+                <li><a class="link" href="#lab-intake">Client Intake AI Agent</a></li>
+                <li><a class="link" href="#work-ekyc">E-KYC Identity Verification</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="cap">
+            <span class="cap__num" aria-hidden="true">06</span>
+            <div class="cap__main">
+              <h3 class="cap__title">Database engineering</h3>
+              <p class="cap__desc">Relational databases and data warehousing that feed reporting and analytics.</p>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Technologies</h4>
+              <ul class="tags"><li>MySQL</li><li>SQL</li><li>SQL Data Warehouse</li><li>Power BI</li></ul>
+            </div>
+            <div class="cap__meta">
+              <h4 class="cap__label">Projects</h4>
+              <ul class="cap__projects">
+                <li><a class="link" href="#work-data-warehouse">Xero &amp; HubSpot Data Warehouse</a></li>
+                <li><a class="link" href="#lab-invoice">AI Invoice Processing</a></li>
+                <li><a class="link" href="#work-pos">Franchise POS &amp; Inventory Reporting</a></li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+
+        <div class="leadership">
+          <p class="leadership__label">Technical leadership</p>
+          <p class="leadership__title">Leading technology strategy and development, from business requirements to scalable systems.</p>
+          <ul class="leadership__points">
+            <li>Translating business requirements into scalable implementations with cross-functional teams.</li>
+            <li>Overseeing development, implementation and continuous improvement of software and digital systems.</li>
+            <li>Establishing development standards and technical best practices for long-term reliability, maintainability and scalability.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SELECTED WORK ============================== -->
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-head__index">02 / Work</p>
+          <h2 class="section-head__title" id="work-title">Selected systems.</h2>
+          <p class="section-head__intro">Business systems, platforms and integrations, from internal tools to public-facing apps.</p>
+        </header>
+
+        <div class="features">
+          <article class="feature" id="work-medical-benchmarks">
+            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="amb" data-count="7" data-title="Medical Benchmarks Platform">
+              <img src="img/amb/1.webp" alt="" width="1899" height="870" loading="lazy" decoding="async">
+            </button>
+            <div class="feature__body">
+              <p class="feature__kind"><span>01</span>Enterprise application</p>
+              <h3 class="feature__title">Medical Benchmarks Platform</h3>
+              <p class="feature__desc">A Laravel app used by Australian medical practices to evaluate financial and operational benchmarks, with automated insights and performance tracking.</p>
+              <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Git</li><li>Windows Server</li></ul>
+              <button class="shots-btn" type="button" data-gallery="amb" data-count="7" data-title="Medical Benchmarks Platform"><svg aria-hidden="true"><use href="#i-images"/></svg>View 7 screenshots</button>
+            </div>
+          </article>
+
+          <article class="feature" id="work-data-warehouse">
+            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="xero" data-count="6" data-title="Xero &amp; HubSpot Data Warehouse">
+              <img src="img/xero/1.webp" alt="" width="1883" height="776" loading="lazy" decoding="async">
+            </button>
+            <div class="feature__body">
+              <p class="feature__kind"><span>02</span>Integration &amp; data</p>
+              <h3 class="feature__title">Xero &amp; HubSpot Data Warehouse</h3>
+              <p class="feature__desc">A backend service consolidating Xero, HubSpot and NetSuite SuiteQL data into a centralised data warehouse for reporting and analytics.</p>
+              <ul class="tags"><li>PHP</li><li>Laravel</li><li>MSSQL</li><li>Xero API</li><li>HubSpot API</li><li>NetSuite SuiteQL</li></ul>
+              <button class="shots-btn" type="button" data-gallery="xero" data-count="6" data-title="Xero &amp; HubSpot Data Warehouse"><svg aria-hidden="true"><use href="#i-images"/></svg>View 6 screenshots</button>
+            </div>
+          </article>
+
+          <article class="feature" id="work-ekyc">
+            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="ekyc" data-count="5" data-title="E-KYC Identity Verification">
+              <img src="img/ekyc/1.webp" alt="" width="576" height="309" loading="lazy" decoding="async">
+            </button>
+            <div class="feature__body">
+              <p class="feature__kind"><span>03</span>AI &amp; verification</p>
+              <h3 class="feature__title">E-KYC Identity Verification</h3>
+              <p class="feature__desc">A digital identity verification platform with facial recognition and document verification, using AWS Rekognition and Google Cloud Vision.</p>
+              <ul class="tags"><li>AWS Rekognition</li><li>Google Cloud Vision</li></ul>
+              <button class="shots-btn" type="button" data-gallery="ekyc" data-count="5" data-title="E-KYC Identity Verification"><svg aria-hidden="true"><use href="#i-images"/></svg>View 5 screenshots</button>
+            </div>
+          </article>
+
+          <article class="feature" id="work-sales-force">
+            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="globe" data-count="7" data-title="Telecom Sales Force Automation">
+              <img src="img/globe/2.webp" alt="" width="1920" height="1245" loading="lazy" decoding="async">
+            </button>
+            <div class="feature__body">
+              <p class="feature__kind"><span>04</span>Enterprise application</p>
+              <h3 class="feature__title">Telecom Sales Force Automation</h3>
+              <p class="feature__desc">A web system for automating telecom sales operations: field sales enablement and activity tracking.</p>
+              <ul class="tags"><li>PHP</li><li>CodeIgniter</li></ul>
+              <button class="shots-btn" type="button" data-gallery="globe" data-count="7" data-title="Telecom Sales Force Automation"><svg aria-hidden="true"><use href="#i-images"/></svg>View 7 screenshots</button>
+            </div>
+          </article>
+
+          <article class="feature" id="work-hospital">
+            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="mytmc" data-count="1" data-title="Hospital Patient App &amp; Backend">
+              <img src="img/mytmc/1.webp" alt="" width="513" height="507" loading="lazy" decoding="async">
+            </button>
+            <div class="feature__body">
+              <p class="feature__kind"><span>05</span>Healthcare platform</p>
+              <h3 class="feature__title">Hospital Patient App &amp; Backend</h3>
+              <p class="feature__desc">A web and mobile healthcare app: patients access hospital records and test results, view doctors and schedules, navigate the facility with wayfinding, and follow hospital news and announcements.</p>
+              <ul class="tags"><li>PHP</li><li>Laravel</li><li>MSSQL</li></ul>
+              <button class="shots-btn" type="button" data-gallery="mytmc" data-count="1" data-title="Hospital Patient App &amp; Backend"><svg aria-hidden="true"><use href="#i-images"/></svg>View screenshot</button>
+            </div>
+          </article>
+
+          <article class="feature feature--portrait" id="work-expo">
+            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="philconstruct" data-count="6" data-title="Construction Expo Registration Platform">
+              <img src="img/philconstruct/1.webp" alt="" width="900" height="1200" loading="lazy" decoding="async">
+            </button>
+            <div class="feature__body">
+              <p class="feature__kind"><span>06</span>Mobile platform &amp; API</p>
+              <h3 class="feature__title">Construction Expo Registration Platform</h3>
+              <p class="feature__desc">A backend management system and API for mobile event registration on Android and iOS: QR-based registration, exhibitor tracking, booth navigation, visitor tracking and event note sharing.</p>
+              <ul class="tags"><li>PHP</li><li>Laravel</li><li>JavaScript</li><li>jQuery</li><li>MySQL</li><li>Git</li><li>Linux Ubuntu</li><li>Postman</li></ul>
+              <button class="shots-btn" type="button" data-gallery="philconstruct" data-count="6" data-title="Construction Expo Registration Platform"><svg aria-hidden="true"><use href="#i-images"/></svg>View 6 screenshots</button>
+            </div>
+          </article>
+
+          <article class="feature feature--portrait" id="work-delivery">
+            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="pasabuy" data-count="3" data-title="On-demand Delivery Platform">
+              <img src="img/pasabuy/1.webp" alt="" width="604" height="1280" loading="lazy" decoding="async">
+            </button>
+            <div class="feature__body">
+              <p class="feature__kind"><span>07</span>Mobile platform &amp; API</p>
+              <h3 class="feature__title">On-demand Delivery Platform</h3>
+              <p class="feature__desc">A backend system and app for on-demand delivery and shopping on Android and iOS: ordering, grocery delivery and item requests fulfilled by riders.</p>
+              <ul class="tags"><li>PHP</li><li>Laravel</li><li>JavaScript</li><li>React Native</li><li>MySQL</li></ul>
+              <button class="shots-btn" type="button" data-gallery="pasabuy" data-count="3" data-title="On-demand Delivery Platform"><svg aria-hidden="true"><use href="#i-images"/></svg>View 3 screenshots</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Work index -->
+        <div class="index">
+          <h3 class="index__title">More systems</h3>
+
+          <div class="index__groups">
+            <section class="index__group" aria-labelledby="idx-business">
+              <h4 class="index__group-title" id="idx-business">Business systems</h4>
+              <ul class="index__list">
+                <li id="work-hr-system">
+                  <span class="index__name">HR System</span>
+                  <span class="index__desc">Employee onboarding, annual performance reviews, AMR requests, project monitoring and time tracking for project efficiency.</span>
+                  <ul class="tags"><li>Laravel</li><li>MySQL</li></ul>
+                </li>
+                <li id="work-subscriptions">
+                  <span class="index__name">Subscription Management</span>
+                  <span class="index__desc">Monitors a company's enterprise subscriptions, with Power Automate notifications reminding subscription owners when to review or audit them.</span>
+                  <ul class="tags"><li>Python (Bottle)</li><li>MSSQL</li><li>Microsoft Entra ID</li><li>Power Automate</li></ul>
+                </li>
+                <li id="work-pharmacy">
+                  <span class="index__name">Pharmacy Ordering &amp; Inventory</span>
+                  <span class="index__desc">Ordering, stock monitoring and inventory management for pharmacies.</span>
+                  <ul class="tags"><li>Laravel</li></ul>
+                </li>
+                <li id="work-pos">
+                  <span class="index__name">Franchise POS &amp; Inventory Reporting</span>
+                  <span class="index__desc">Centralised sales and inventory reporting for franchise outlets.</span>
+                  <ul class="tags"><li>CodeIgniter</li></ul>
+                </li>
+                <li>
+                  <span class="index__name">Branch Audit &amp; Compliance Tool</span>
+                  <span class="index__desc">Branch audit and compliance checklists, with a mobile API.</span>
+                  <ul class="tags"><li>Laravel</li></ul>
+                </li>
+                <li>
+                  <span class="index__name">Branch Locator</span>
+                  <span class="index__desc">Public branch finder and status tool.</span>
+                  <ul class="tags"><li>Laravel</li></ul>
+                </li>
+                <li>
+                  <span class="index__name">Broadcast Weather Dashboard</span>
+                  <span class="index__desc">Weather dashboard and reporting tool with multi-source integrations.</span>
+                  <ul class="tags"><li>Laravel</li><li>AngularJS</li></ul>
+                </li>
+              </ul>
+            </section>
+
+            <section class="index__group" aria-labelledby="idx-integrations">
+              <h4 class="index__group-title" id="idx-integrations">Integrations &amp; APIs</h4>
+              <ul class="index__list">
+                <li id="work-biometrics">
+                  <span class="index__name">Biometrics Integration</span>
+                  <span class="index__desc">Biometric hardware integrated into custom software through the vendor SDK, with manual and automatic syncing of attendance records into the HR system.</span>
+                  <ul class="tags"><li>.NET</li><li>MySQL</li><li>Git</li><li>Windows Server</li></ul>
+                </li>
+                <li id="work-loyalty">
+                  <span class="index__name">Loyalty &amp; Rewards Integration</span>
+                  <span class="index__desc">Loyalty and inventory system integrated with a partner API.</span>
+                  <ul class="tags"><li>Laravel</li></ul>
+                </li>
+                <li id="work-payments">
+                  <span class="index__name">Digital Payments Backend</span>
+                  <span class="index__desc">Backend for digital wallet and transaction processing.</span>
+                  <ul class="tags"><li>Laravel</li></ul>
+                </li>
+                <li id="work-media-api">
+                  <span class="index__name">Media Mobile App API</span>
+                  <span class="index__desc">RESTful API backend for a media network's mobile app.</span>
+                </li>
+              </ul>
+            </section>
+
+            <section class="index__group" aria-labelledby="idx-platforms">
+              <h4 class="index__group-title" id="idx-platforms">Platforms &amp; websites</h4>
+              <ul class="index__list">
+                <li>
+                  <span class="index__name">Real Estate Listings</span>
+                  <span class="index__desc">Real estate listing and lead management platform.</span>
+                </li>
+                <li>
+                  <span class="index__name">Video Streaming Platform</span>
+                  <span class="index__desc">Video streaming and social platform.</span>
+                </li>
+                <li>
+                  <span class="index__name">Online Travel Booking</span>
+                  <span class="index__desc">Online travel booking system.</span>
+                </li>
+                <li>
+                  <span class="index__name">E-commerce &amp; Promotional Websites</span>
+                  <span class="index__desc">Responsive e-commerce and promotional websites for Australian clients.</span>
+                  <ul class="tags"><li>Laravel</li><li>CodeIgniter</li></ul>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== AUTOMATION & AI LAB ============================== -->
+    <section class="section lab" id="lab" aria-labelledby="lab-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="section-head__index">03 / Automation Lab</p>
+          <h2 class="section-head__title" id="lab-title">Automation &amp; AI, step by step.</h2>
+          <p class="section-head__intro">Workflows built with n8n, Power Automate and AI services, documented from trigger to result.</p>
+        </header>
+
+        <div class="flows">
+          <article class="flow" id="lab-onboarding">
+            <header class="flow__head">
+              <p class="flow__platform">n8n</p>
+              <h3 class="flow__title">Client Onboarding Automation</h3>
+              <p class="flow__summary">Automates client onboarding end to end.</p>
+            </header>
+            <ol class="flow__steps">
+              <li class="flow__step flow__step--trigger">Triggered by a HubSpot webhook on a new lead submission</li>
+              <li class="flow__step">Creates a QuickBooks customer record</li>
+              <li class="flow__step">Generates a client folder in Google Drive</li>
+              <li class="flow__step">Logs details into an Airtable “Client Onboarding Log”</li>
+              <li class="flow__step">Sends a notification to a Slack channel</li>
+              <li class="flow__step flow__step--guard">Error handling: Slack alerts and error logging in Airtable</li>
+            </ol>
+            <footer class="flow__foot">
+              <ul class="logos" aria-label="Integrations">
+                <li><img src="assets/img/logos/n8n.svg" alt="n8n" title="n8n" width="24" height="24"></li>
+                <li><img src="assets/img/logos/quickbooks.svg" alt="QuickBooks" title="QuickBooks" width="24" height="24"></li>
+                <li><img src="assets/img/logos/airtable.svg" alt="Airtable" title="Airtable" width="24" height="24"></li>
+                <li><img src="assets/img/logos/slack.svg" alt="Slack" title="Slack" width="24" height="24"></li>
+              </ul>
+              <p class="flow__stack">n8n · HubSpot · QuickBooks API · Google Drive API · Airtable API · Slack API</p>
+              <button class="shots-btn" type="button" data-gallery="client-onboarding-n8n" data-count="1" data-title="Client Onboarding Automation"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+            </footer>
+          </article>
+
+          <article class="flow" id="lab-invoice">
+            <header class="flow__head">
+              <p class="flow__platform">Power Automate · AI Builder</p>
+              <h3 class="flow__title">AI Invoice Processing</h3>
+              <p class="flow__summary">Extracts invoice data from client emails and pushes it to the data warehouse.</p>
+            </header>
+            <ol class="flow__steps">
+              <li class="flow__step flow__step--trigger">Triggered when a new email arrives in the shared client inbox</li>
+              <li class="flow__step">Checks the email for a valid invoice PDF attachment</li>
+              <li class="flow__step">AI Builder extracts structured data: invoice number, invoice date, vendor name, total amount and line items</li>
+              <li class="flow__step">Validates the extracted data for completeness and consistency</li>
+              <li class="flow__step">Pushes the parsed data into the data warehouse for reporting and financial reconciliation</li>
+              <li class="flow__step flow__step--guard">Logs each processed file and result for audit and tracking</li>
+            </ol>
+            <footer class="flow__foot">
+              <ul class="logos" aria-label="Integrations">
+                <li><img src="assets/img/logos/power-automate.svg" alt="Power Automate" title="Power Automate" width="24" height="24"></li>
+                <li><img src="assets/img/logos/outlook.svg" alt="Outlook" title="Outlook" width="24" height="24"></li>
+                <li><img src="assets/img/logos/ai-builder.svg" alt="AI Builder" title="AI Builder" width="24" height="24"></li>
+                <li><img src="assets/img/logos/database.svg" alt="Data warehouse" title="Data warehouse" width="24" height="24"></li>
+              </ul>
+              <p class="flow__stack">Power Automate · AI Builder · Outlook · SQL Data Warehouse · Power BI</p>
+              <button class="shots-btn" type="button" data-gallery="ai-invoice-parser" data-count="1" data-title="AI Invoice Processing"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+            </footer>
+          </article>
+
+          <article class="flow" id="lab-email-tasks">
+            <header class="flow__head">
+              <p class="flow__platform">Power Automate · AI Builder</p>
+              <h3 class="flow__title">AI Email Task Extractor</h3>
+              <p class="flow__summary">Finds actionable tasks in incoming email and notifies the team.</p>
+            </header>
+            <ol class="flow__steps">
+              <li class="flow__step flow__step--trigger">Triggered when a new email arrives in a shared or monitored inbox</li>
+              <li class="flow__step">An AI Builder model decides whether the email contains a task</li>
+              <li class="flow__step">If it does: extracts the task name and category, detects a target date, and writes a short task description</li>
+              <li class="flow__step">Logs the task to a shared task list (Excel, SharePoint or data warehouse)</li>
+              <li class="flow__step">Announces the new task in Microsoft Teams</li>
+              <li class="flow__step flow__step--guard">Emails without a task are ignored; failed extractions and notifications are logged</li>
+            </ol>
+            <footer class="flow__foot">
+              <ul class="logos" aria-label="Integrations">
+                <li><img src="assets/img/logos/power-automate.svg" alt="Power Automate" title="Power Automate" width="24" height="24"></li>
+                <li><img src="assets/img/logos/outlook.svg" alt="Outlook" title="Outlook" width="24" height="24"></li>
+                <li><img src="assets/img/logos/ai-builder.svg" alt="AI Builder" title="AI Builder" width="24" height="24"></li>
+                <li><img src="assets/img/logos/teams.png" alt="Microsoft Teams" title="Microsoft Teams" width="24" height="24"></li>
+              </ul>
+              <p class="flow__stack">Power Automate · AI Builder · Outlook · Microsoft Teams · Excel / SharePoint</p>
+              <button class="shots-btn" type="button" data-gallery="ai-email-task-extractor" data-count="1" data-title="AI Email Task Extractor"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+            </footer>
+          </article>
+
+          <article class="flow" id="lab-fb-scheduler">
+            <header class="flow__head">
+              <p class="flow__platform">n8n</p>
+              <h3 class="flow__title">Facebook Post Scheduler</h3>
+              <p class="flow__summary">Schedules approved social content to a Facebook Page after email approval.</p>
+            </header>
+            <ol class="flow__steps">
+              <li class="flow__step flow__step--trigger">Triggered by a content approval email in Gmail with a specific subject</li>
+              <li class="flow__step">Extracts a post token to find the matching record in Google Sheets</li>
+              <li class="flow__step">Checks the email body for the keyword “approved”</li>
+              <li class="flow__step">If approved: fetches the post message, image URL and date, and schedules the image post through the Facebook Graph API</li>
+              <li class="flow__step">Updates the post's status in Google Sheets to “Approved”</li>
+              <li class="flow__step flow__step--guard">Unapproved posts stop the workflow; Google Sheets keeps the full audit trail</li>
+            </ol>
+            <footer class="flow__foot">
+              <ul class="logos" aria-label="Integrations">
+                <li><img src="assets/img/logos/n8n.svg" alt="n8n" title="n8n" width="24" height="24"></li>
+                <li><img src="assets/img/logos/gmail.svg" alt="Gmail" title="Gmail" width="24" height="24"></li>
+                <li><img src="assets/img/logos/google-sheets.svg" alt="Google Sheets" title="Google Sheets" width="24" height="24"></li>
+                <li><img src="assets/img/logos/facebook.png" alt="Facebook" title="Facebook" width="24" height="24"></li>
+              </ul>
+              <p class="flow__stack">n8n · Gmail API · Google Sheets API · Facebook Graph API</p>
+              <button class="shots-btn" type="button" data-gallery="fb-approval-posting" data-count="1" data-title="Facebook Post Scheduler"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+            </footer>
+          </article>
+
+          <article class="flow" id="lab-social">
+            <header class="flow__head">
+              <p class="flow__platform">n8n · Google Gemini</p>
+              <h3 class="flow__title">AI Social Media Content Creator</h3>
+              <p class="flow__summary">Generates and posts a daily AI-created post from live weather data and an original quote.</p>
+            </header>
+            <ol class="flow__steps">
+              <li class="flow__step flow__step--trigger">Runs every morning on a schedule trigger</li>
+              <li class="flow__step">A Google Gemini agent writes a new 5-word inspirational quote, checked against previous entries so it never repeats</li>
+              <li class="flow__step">Stores the quote in Google Sheets with the date and word count</li>
+              <li class="flow__step">Fetches real-time weather from OpenWeatherMap for the target location</li>
+              <li class="flow__step">AI retrieves or generates a weather-relevant background and writes a 17-word forecast caption</li>
+              <li class="flow__step">The Imejis Design API composes quote, weather and image into one post design</li>
+              <li class="flow__step">Uploads the image and caption to a Facebook Page through the Graph API</li>
+              <li class="flow__step flow__step--guard">Logs every quote and image reference in Google Sheets to prevent reuse</li>
+            </ol>
+            <footer class="flow__foot">
+              <ul class="logos" aria-label="Integrations">
+                <li><img src="assets/img/logos/n8n.svg" alt="n8n" title="n8n" width="24" height="24"></li>
+                <li><img src="assets/img/logos/gemini.svg" alt="Google Gemini" title="Google Gemini" width="24" height="24"></li>
+                <li><svg class="logo-glyph" role="img" aria-label="OpenWeather"><title>OpenWeather</title><use href="#i-weather"/></svg></li>
+                <li><img src="assets/img/logos/google-sheets.svg" alt="Google Sheets" title="Google Sheets" width="24" height="24"></li>
+                <li><img src="assets/img/logos/facebook.png" alt="Facebook" title="Facebook" width="24" height="24"></li>
+              </ul>
+              <p class="flow__stack">n8n · Google Gemini · OpenWeatherMap API · Google Sheets API · Imejis API · Facebook Graph API</p>
+              <button class="shots-btn" type="button" data-gallery="ai-socmed-content-creator" data-count="2" data-title="AI Social Media Content Creator"><svg aria-hidden="true"><use href="#i-images"/></svg>View 2 screenshots</button>
+            </footer>
+          </article>
+
+
+          <div class="flows__stack">
+            <article class="flow flow--compact" id="lab-rpa">
+              <header class="flow__head">
+                <p class="flow__platform">Python · Node.js</p>
+                <h3 class="flow__title">Automation Suite</h3>
+              </header>
+              <p class="flow__stat"><strong>14+</strong> RPA scripts</p>
+              <p class="flow__summary">Headless Puppeteer and Playwright bots that automate repetitive tasks such as data extraction, scheduled scraping and file processing.</p>
+              <footer class="flow__foot">
+                <p class="flow__stack">Python · Node.js · Puppeteer · Playwright</p>
+              </footer>
+            </article>
+
+            <article class="flow flow--compact" id="lab-intake">
+              <header class="flow__head">
+                <p class="flow__platform">Power Automate</p>
+                <h3 class="flow__title">Client Intake AI Agent</h3>
+              </header>
+              <p class="flow__summary">An internal AI agent for lead intake, integrated with Power Automate.</p>
+              <footer class="flow__foot">
+                <p class="flow__stack">Power Automate · AI</p>
+                <button class="shots-btn" type="button" data-gallery="client-onboarding-power-automate" data-count="1" data-title="Client Intake AI Agent"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+              </footer>
+            </article>
+          </div>
+
+          <article class="flow flow--wide" id="lab-receptionist">
+            <header class="flow__head">
+              <p class="flow__platform">n8n · Vapi</p>
+              <h3 class="flow__title">AI Receptionist &amp; Appointment Scheduling</h3>
+              <p class="flow__summary">A voice-based scheduling system: real-time availability, booking, rescheduling and cancellation through Google Calendar, with call and appointment data stored in Airtable.</p>
+            </header>
+            <ol class="flow__steps">
+              <li class="flow__step flow__step--trigger">n8n webhook endpoints for the voice agent: <code>/get-slots</code>, <code>/book-slots</code>, <code>/update-slots</code>, <code>/cancel-slots</code> and <code>/call-results</code></li>
+              <li class="flow__step">Generates 30-minute availability slots and formats responses for Vapi tool calls</li>
+              <li class="flow__step">Google Calendar integration: free/busy checks, event creation, updates and cancellations</li>
+              <li class="flow__step">Airtable logging: caller details, booking metadata, timestamps, event IDs and workflow results</li>
+              <li class="flow__step">Timezone-aware scheduling (America/Chicago) with date and phrase normalisation</li>
+              <li class="flow__step flow__step--guard">Error handling with friendly fallback responses when a booking action fails</li>
+            </ol>
+            <details class="flow__details">
+              <summary>Vapi configuration</summary>
+              <dl class="flow__config">
+                <dt>Model</dt><dd>OpenAI GPT-5, real-time conversational mode</dd>
+                <dt>Voice</dt><dd>ElevenLabs <code>eleven_labs_flash_v2</code></dd>
+                <dt>Custom tools</dt><dd>GetSlots, BookSlots, UpdateSlots and CancelSlots, each calling its n8n webhook</dd>
+              </dl>
+            </details>
+            <footer class="flow__foot">
+              <ul class="logos" aria-label="Integrations">
+                <li><img src="assets/img/logos/n8n.svg" alt="n8n" title="n8n" width="24" height="24"></li>
+                <li><img src="assets/img/logos/vapi.svg" alt="Vapi" title="Vapi" width="24" height="24"></li>
+                <li><img src="assets/img/logos/google-calendar.svg" alt="Google Calendar" title="Google Calendar" width="24" height="24"></li>
+                <li><img src="assets/img/logos/airtable.svg" alt="Airtable" title="Airtable" width="24" height="24"></li>
+                <li><img src="assets/img/logos/elevenlabs.png" alt="ElevenLabs" title="ElevenLabs" width="24" height="24"></li>
+              </ul>
+              <p class="flow__stack">n8n · Vapi (GPT-5) · ElevenLabs · Google Calendar API · Airtable</p>
+              <button class="shots-btn" type="button" data-gallery="ai-receptionist" data-count="1" data-title="AI Receptionist &amp; Appointment Scheduling"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT ============================== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="section-head__index">04 / Contact</p>
+        <h2 class="contact__title" id="contact-title">Have a system to build or a process to automate?</h2>
+        <div class="contact__grid">
+          <a class="contact__email" href="mailto:pao.fortress@gmail.com">pao.fortress@gmail.com</a>
+          <ul class="contact__links">
+            <li><a class="link" href="https://www.linkedin.com/in/paolo-dg-3a6963109" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a class="link" href="assets/cv/jose-paolo-de-guzman-cv.pdf" download>Download CV (PDF)</a></li>
+          </ul>
+          <p class="contact__note">Available for contracts, long-term engagements and technical leadership roles. Based in the Philippines.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© Jose Paolo de Guzman</p>
+      <a href="#top">Back to top ↑</a>
     </div>
+  </footer>
 
-    <!-- PROJECT IMAGE POPUP -->
-    <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-hidden="true"
-        aria-label="Project screenshots">
-        <button class="close-modal" aria-label="Close gallery" onclick="closeProjectModal()">&times;</button>
-        <img id="projectModalImg" class="modal-image" src="" alt="Project image">
-        <button class="prev" aria-label="Previous image" onclick="changeSlide(-1)">&#10094;</button>
-        <button class="next" aria-label="Next image" onclick="changeSlide(1)">&#10095;</button>
+  <!-- Screenshot gallery -->
+  <dialog class="gallery" aria-labelledby="gallery-title" data-gallery-dialog>
+    <div class="gallery__bar">
+      <h2 class="gallery__title" id="gallery-title" data-gallery-title></h2>
+      <span class="gallery__count" data-gallery-count aria-live="polite"></span>
+      <button class="icon-btn" type="button" data-gallery-close aria-label="Close gallery"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-
-    <script>
-        // Smooth reveal on scroll + nav highlighting
-        (function () {
-            const sections = document.querySelectorAll('main.content section.card');
-            const options = { root: document.querySelector('main.content'), threshold: 0.18 };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(e => {
-                    if (e.isIntersecting) e.target.classList.add('visible');
-                });
-            }, options);
-
-            sections.forEach(s => observer.observe(s));
-
-            // Nav highlight (based on scroll)
-            const navLinks = document.querySelectorAll('.main-nav a');
-            const main = document.querySelector('main.content');
-
-            function setActiveLink() {
-                const offset = main.scrollTop + 120;
-                let currentId = 'about';
-                sections.forEach(sec => {
-                    if (sec.offsetTop <= offset) currentId = sec.id;
-                });
-                navLinks.forEach(a => {
-                    a.classList.toggle('active', a.getAttribute('href') === ('#' + currentId));
-                });
-            }
-            // initial
-            setActiveLink();
-            main.addEventListener('scroll', setActiveLink);
-
-            // click nav: scroll into view inside main.content
-            navLinks.forEach(link => {
-                link.addEventListener('click', (ev) => {
-                    ev.preventDefault();
-                    const targetId = link.getAttribute('href').slice(1);
-                    const target = document.getElementById(targetId);
-                    if (!target) return;
-                    // scroll main.content to target
-                    const top = target.offsetTop - 12; // small offset
-                    document.querySelector('main.content').scrollTo({ top, behavior: 'smooth' });
-                    // close mobile fixed header state if any (not used here)
-                });
-            });
-
-            // Footer copyright year
-            const yearEl = document.getElementById('copyright-year');
-            if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-        })();
-    </script>
-
-    <script>
-        /*
-          Project gallery
-          A trigger calls openProjectGallery('<key>'). Images live in
-          img/<key with "_" replaced by "-">/ and are listed below.
-        */
-        let currentProject = "";
-        let currentIndex = 0;
-        let currentLabel = "";
-        let lastTrigger = null;
-
-        const projectImages = {
-            ai_email_task_extractor: ["1.webp"],
-            ai_invoice_parser: ["1.webp"],
-            ai_receptionist: ["1.webp"],
-            ai_socmed_content_creator: ["1.webp", "2.webp"],
-            amb: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
-            client_onboarding_n8n: ["1.webp"],
-            client_onboarding_power_automate: ["1.webp"],
-            ekyc: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
-            fb_approval_posting: ["1.webp"],
-            globe: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp"],
-            mytmc: ["1.webp"],
-            pasabuy: ["1.webp", "2.webp", "3.webp"],
-            philconstruct: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
-            xero: ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
-        };
-
-        const modal = document.getElementById("projectModal");
-        const modalImg = document.getElementById("projectModalImg");
-        const navButtons = modal.querySelectorAll(".prev, .next");
-
-        function openProjectGallery(projectKey) {
-            const images = projectImages[projectKey];
-            if (!images || images.length === 0) return;
-
-            lastTrigger = document.activeElement;
-            const labelSource = lastTrigger && (lastTrigger.querySelector("strong") || lastTrigger);
-            currentLabel = labelSource ? labelSource.textContent.replace(/[:\s]+$/, "").replace(/\s+/g, " ").trim() : "Project";
-
-            currentProject = projectKey;
-            currentIndex = 0;
-            showSlide(0);
-            navButtons.forEach(b => b.hidden = images.length < 2);
-            modal.style.display = "block";
-            modal.setAttribute("aria-hidden", "false");
-            modal.querySelector(".close-modal").focus();
-        }
-
-        function closeProjectModal() {
-            modal.style.display = "none";
-            modal.setAttribute("aria-hidden", "true");
-            // clear src to stop large images from staying in memory on mobile
-            modalImg.removeAttribute("src");
-            if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
-        }
-
-        function showSlide(index) {
-            const images = projectImages[currentProject];
-            if (!images) return;
-            const folder = `img/${currentProject.replace(/_/g, '-')}/`;
-            modalImg.src = folder + images[index];
-            modalImg.alt = `${currentLabel} screenshot ${index + 1} of ${images.length}`;
-        }
-
-        function changeSlide(step) {
-            const images = projectImages[currentProject];
-            if (!images) return;
-            currentIndex = (currentIndex + step + images.length) % images.length;
-            showSlide(currentIndex);
-        }
-
-        // Gallery triggers are list items and headings: make them reachable and
-        // operable from the keyboard, like buttons.
-        document.querySelectorAll(".clickable[onclick]").forEach(el => {
-            el.setAttribute("role", "button");
-            el.setAttribute("tabindex", "0");
-            el.setAttribute("aria-haspopup", "dialog");
-            el.addEventListener("keydown", e => {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    el.click();
-                }
-            });
-        });
-
-        // Keyboard handling while the gallery is open
-        document.addEventListener("keydown", function (e) {
-            if (modal.style.display !== "block") return;
-            if (e.key === "ArrowLeft") changeSlide(-1);
-            if (e.key === "ArrowRight") changeSlide(1);
-            if (e.key === "Escape") closeProjectModal();
-            if (e.key === "Tab") {
-                // keep focus inside the dialog
-                const focusable = [...modal.querySelectorAll("button")].filter(b => !b.hidden);
-                const first = focusable[0];
-                const last = focusable[focusable.length - 1];
-                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-            }
-        });
-
-        // Close when clicking outside the image
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) closeProjectModal();
-        });
-
-        // Prevent scroll behind the modal
-        modal.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
-    </script>
+    <div class="gallery__stage">
+      <img class="gallery__img" alt="" data-gallery-img>
+    </div>
+    <div class="gallery__controls">
+      <button class="icon-btn" type="button" data-gallery-prev aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button class="icon-btn" type="button" data-gallery-next aria-label="Next screenshot"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </dialog>
 </body>
-
 </html>

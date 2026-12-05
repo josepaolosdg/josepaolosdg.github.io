@@ -1,0 +1,754 @@
+/* ==========================================================================
+   Sections: Now building, Capabilities, Work, Automation Lab, Contact
+   Each section has its own composition; shared pieces live in components.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Now building: copy + pipeline diagram
+   -------------------------------------------------------------------------- */
+
+.now {
+  background:
+    radial-gradient(40rem 24rem at 80% 50%, rgb(0 71 171 / 0.14), transparent 70%),
+    var(--navy-950);
+}
+
+.now__layout {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.now__copy {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.now__title {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.now__text {
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  gap: 0;
+}
+
+.pipeline__sources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline__sources li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--navy-900);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.pipeline__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+/* Connector: vertical on mobile, horizontal on wide screens. */
+.pipeline__link {
+  justify-self: center;
+  width: 1px;
+  height: 2.5rem;
+  background: repeating-linear-gradient(180deg, var(--electric) 0 6px, transparent 6px 10px);
+}
+
+.pipeline__node {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  padding: var(--space-4) var(--space-6);
+  border: 1px solid var(--electric);
+  border-radius: var(--radius-sm);
+  background: rgb(47 107 255 / 0.08);
+}
+
+.pipeline__node img {
+  margin-bottom: var(--space-2);
+}
+
+.pipeline__node strong {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+}
+
+.pipeline__node--out {
+  border-color: var(--line);
+  background: var(--navy-800);
+}
+
+.pipeline__label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--electric-text);
+}
+
+.pipeline figcaption {
+  margin-top: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .pipeline {
+    grid-template-columns: minmax(0, 1.1fr) 3rem minmax(0, 1fr) 3rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .pipeline__sources {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pipeline__link {
+    width: 100%;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--electric) 0 6px, transparent 6px 10px);
+  }
+
+  .pipeline figcaption {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .now__layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .now__copy {
+    grid-column: 1 / span 4;
+  }
+
+  .pipeline {
+    grid-column: 6 / -1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Capabilities: numbered editorial rows
+   -------------------------------------------------------------------------- */
+
+.cap-list {
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.cap {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.cap__num {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--electric-text);
+}
+
+.cap__main {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.cap__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.cap__desc {
+  color: var(--muted);
+  max-width: 32rem;
+}
+
+.cap__meta {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.cap__label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cap__projects {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 1024px) {
+  .cap {
+    grid-template-columns: 4rem minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-8);
+    padding-block: var(--space-12);
+  }
+
+  .cap__num {
+    padding-top: 0.5rem;
+  }
+}
+
+/* Technical leadership: a distinct cobalt band */
+.leadership {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: clamp(4rem, 3rem + 4vw, 7rem);
+  padding: clamp(2rem, 1rem + 4vw, 4.5rem);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(135deg, rgb(47 107 255 / 0.28), transparent 60%),
+    var(--cobalt);
+  color: #fff;
+}
+
+.leadership__label {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.leadership__title {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.leadership__points {
+  display: grid;
+  gap: var(--space-6);
+  padding: 0;
+  list-style: none;
+  counter-reset: lead;
+}
+
+.leadership__points li {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+  counter-increment: lead;
+}
+
+.leadership__points li::before {
+  content: "0" counter(lead);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: rgb(255 255 255 / 0.8);
+}
+
+@media (min-width: 1024px) {
+  .leadership__points {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Selected work: alternating case studies
+   -------------------------------------------------------------------------- */
+
+.features {
+  display: grid;
+  gap: clamp(4rem, 3rem + 5vw, 8rem);
+}
+
+.feature {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.feature__media {
+  --pad: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(var(--line-soft) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    var(--navy-900);
+  cursor: zoom-in;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+/* Absolutely placed so any aspect ratio (wide desktop, square, tall phone)
+   fits the frame without cropping. */
+.feature__media img {
+  position: absolute;
+  inset: var(--pad);
+  width: calc(100% - 2 * var(--pad));
+  height: calc(100% - 2 * var(--pad));
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.feature__media:hover {
+  border-color: var(--electric);
+}
+
+.feature__media:hover img {
+  transform: scale(1.02);
+}
+
+.feature--portrait .feature__media {
+  aspect-ratio: 4 / 3;
+}
+
+.feature__body {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.feature__kind {
+  display: flex;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.feature__kind span {
+  color: var(--electric-text);
+}
+
+.feature__title {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.feature__desc {
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .feature {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+
+  .feature__media {
+    grid-column: 1 / span 7;
+  }
+
+  .feature__body {
+    grid-column: 9 / -1;
+  }
+
+  /* Alternate sides: an editorial rhythm rather than a card grid. */
+  .feature:nth-child(even) .feature__media {
+    grid-column: 6 / -1;
+    grid-row: 1;
+  }
+
+  .feature:nth-child(even) .feature__body {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+}
+
+/* Work index: a dense typographic archive */
+.index {
+  margin-top: clamp(5rem, 4rem + 5vw, 9rem);
+}
+
+.index__title {
+  margin-bottom: var(--space-8);
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.index__groups {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.index__group-title {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--electric);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.index__list {
+  padding: 0;
+  list-style: none;
+}
+
+.index__list > li {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.index__name {
+  font-weight: 600;
+}
+
+.index__desc {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.index__list .tags {
+  margin-top: var(--space-1);
+}
+
+/* Highlight an index entry when a capability link jumps to it. */
+.index__list > li:target {
+  background: linear-gradient(90deg, var(--electric-soft), transparent 70%);
+}
+
+@media (min-width: 1024px) {
+  .index__groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Automation Lab: schematic workflow panels
+   -------------------------------------------------------------------------- */
+
+.flows {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.flow {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--navy-900);
+}
+
+.flow:target {
+  border-color: var(--electric);
+}
+
+.flow__head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.flow__platform {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--electric-text);
+}
+
+.flow__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.flow__summary {
+  color: var(--muted);
+}
+
+/* Steps: nodes on a vertical signal line */
+.flow__steps {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.flow__steps::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 0.3125rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.flow__step {
+  position: relative;
+  padding-left: 2rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  counter-increment: step;
+}
+
+.flow__step::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  left: 0;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border: 1px solid var(--electric);
+  border-radius: 50%;
+  background: var(--navy-900);
+}
+
+.flow__step--trigger::before {
+  background: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.flow__step--guard {
+  color: var(--muted);
+}
+
+.flow__step--guard::before {
+  border-style: dashed;
+  border-color: var(--muted);
+}
+
+.flow code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+  background: var(--navy-800);
+  font-family: var(--font-mono);
+  font-size: 0.8125em;
+}
+
+.flow__details summary {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--electric-text);
+  cursor: pointer;
+}
+
+.flow__config {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-4);
+  font-size: 0.9375rem;
+}
+
+.flow__config dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.flow__foot {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+.flow__stack {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.flow__stat {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.flow__stat strong {
+  font-family: var(--font-display);
+  font-size: var(--step-h2);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+}
+
+.flow--compact {
+  background: transparent;
+}
+
+/* Two compact panels share one grid cell, so the grid has no orphan. */
+.flows__stack {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+}
+
+@media (min-width: 1024px) {
+  .flows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flow--wide {
+    grid-column: 1 / -1;
+  }
+
+  .flow--wide .flow__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+
+  .flow--wide .flow__steps::before {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Contact: large closing statement
+   -------------------------------------------------------------------------- */
+
+.contact {
+  background:
+    radial-gradient(50rem 30rem at 15% 100%, rgb(0 71 171 / 0.25), transparent 70%),
+    var(--navy-950);
+}
+
+.contact .section-head__index {
+  margin-bottom: var(--space-8);
+}
+
+.contact__title {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: var(--step-h2);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.contact__grid {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.contact__email {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 0.6rem + 3.6vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--electric);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.contact__email:hover {
+  text-decoration-color: var(--cyan);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.contact__note {
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+@media (min-width: 1024px) {
+  .contact__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    align-items: end;
+  }
+
+  .contact__email {
+    grid-column: 1 / span 8;
+  }
+
+  .contact__links {
+    grid-column: 9 / -1;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .contact__note {
+    grid-column: 1 / span 6;
+  }
+}

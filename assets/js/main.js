@@ -1,4 +1,9 @@
 import { createSignalField } from './signal-field.js';
+import { initNav } from './nav.js';
+import { initGallery } from './gallery.js';
+
+initNav();
+initGallery();
 
 const hero = document.querySelector('.hero');
 const field = hero?.querySelector('.hero__field');

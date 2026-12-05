@@ -16,18 +16,15 @@ python -m http.server 8000
 
 Open pages through a server rather than `file://`, so that ES modules and relative asset paths behave as on GitHub Pages.
 
-## Current architecture (pre-redesign)
+## Architecture (redesign branch)
 
-- `index.html` is the entire live site: all CSS sits in one inline `<style>` block and all JS in two inline `<script>` blocks. It loads Google Fonts and Font Awesome from CDNs; integration logos are local files in `assets/img/logos/`.
-- The page does not scroll the document: `body` has `overflow: hidden`, and `main.content` is the scroll container. The section reveal (IntersectionObserver), the active-nav highlight and nav clicks all use `main.content` as their scroll root, so `window` scroll APIs and `#hash` anchors don't work as expected.
-- Project galleries: a clickable element calls `openProjectGallery('<key>')`. The key is looked up in the `projectImages` map (file names per project), and the image folder is derived as `img/<key with "_" replaced by "-">/`. A new gallery needs both the folder under `img/` and a matching entry in `projectImages`. Screenshots are WebP (max 1920px wide); the original PNG/JPG files exist only in git history. Gallery triggers are made keyboard-operable by script (`role="button"`, Enter/Space), and the dialog moves focus in and returns it on close.
+- `index.html` is a single semantic page: hero, Now building, Capabilities (with Technical leadership), Work (featured case studies plus a grouped index), Automation Lab, Contact. All content is in the HTML; JS only adds behaviour. There are no CDN dependencies: fonts, logos and icons (an inline SVG sprite at the top of `<body>`) are local.
+- CSS is plain files loaded in order: `tokens.css` (design-token source of truth; use `--electric-text` for small electric-blue text and `--electric-fill` for filled buttons, since plain `--electric` fails AA at small sizes), `base.css` (reset, focus, reduced motion), `layout.css` (header, mobile menu, sections), `components.css` (buttons, tags, logos, gallery dialog), `hero.css`, `sections.css`.
+- JS is native ES modules: `main.js` imports `nav.js` (header state, scroll spy, mobile menu with focus trap), `gallery.js` and `signal-field.js` (the hero background, dependency-free Canvas 2D).
+- The document scrolls (`html` has `scroll-behavior: smooth`, off under reduced motion), and `[id]` has `scroll-margin-top` for the fixed header. In headless tests, set `scroll-behavior: auto` before reading positions after `scrollTo`.
+- The global reset sets `margin: 0` on everything, so a native `<dialog>` needs `margin: auto` to stay centred.
+- Galleries: any element with `data-gallery="<folder>" data-count="<n>" data-title="<name>"` opens `img/<folder>/1.webp … <n>.webp` in the native `<dialog>`. Adding a gallery means adding the numbered WebP files (max 1920px wide) and one trigger; there is no JS map. Large cover images (`.feature__media`) are `aria-hidden` and not focusable; the visible "View screenshots" button is the accessible trigger and receives focus back on close. The original PNG/JPG files exist only in git history.
 - Git runs with `core.ignorecase=true` and some image files were committed with lowercase extensions but exist on disk in uppercase: use `git ls-files` rather than `find -name` when matching tracked files by extension.
-
-## Redesign code (in progress)
-
-- `assets/css/tokens.css` is the design-token source of truth (colour, type, space, motion). Use `--electric-text` for small electric-blue text and `--electric-fill` for filled buttons; plain `--electric` fails AA contrast at small sizes.
-- `hero-preview.html` is a temporary review page for the new hero (`noindex`). It is merged into `index.html` in Phase 1, and then deleted.
-- The hero's animated background (`assets/js/signal-field.js`) is dependency-free Canvas 2D, not WebGL.
 - `docs/` is git-ignored local reference material; the published CV is `assets/cv/jose-paolo-de-guzman-cv.pdf`.
 
 ## Redesign direction (agreed with the user)
