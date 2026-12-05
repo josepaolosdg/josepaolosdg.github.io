@@ -138,6 +138,11 @@
   cursor: pointer;
 }
 
+/* Without JS the toggle can't open anything; the page simply scrolls. */
+html:not(.js) .menu-toggle {
+  display: none;
+}
+
 .menu-toggle__icon {
   position: relative;
   width: 1rem;

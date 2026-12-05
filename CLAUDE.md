@@ -28,6 +28,8 @@ Open pages through a server rather than `file://`, so that ES modules and relati
 - Galleries use PhotoSwipe 5.4.4, vendored in `vendor/photoswipe/5.4.4/` (MIT licence included) and mapped by the import map in `index.html`; the core is loaded on first open only. The markup is plain links, so galleries work without JS: a `[data-pswp-gallery data-title]` container holds `a[data-pswp-width][data-pswp-height]` links to each full image (extra Lab images are `hidden` links). Project covers (`a.feature__media[data-cover]`) open at the screenshot currently previewed; hovering or focusing a `.filmstrip` thumbnail previews it in the cover. Each gallery image `img/<folder>/N.webp` (max 1920px wide) has a `sm/N.webp` thumbnail (fits 360px) and, when wider than 960px, an `md/N.webp` for cover `srcset`; regenerate both and the `data-pswp-*` sizes when screenshots change. The original PNG/JPG files exist only in git history.
 - Git runs with `core.ignorecase=true` and some image files were committed with lowercase extensions but exist on disk in uppercase: use `git ls-files` rather than `find -name` when matching tracked files by extension.
 - Integration logos in `assets/img/logos/` render in 24px squares, so each SVG's `viewBox` is cropped to the icon mark (wordmark lettering falls outside it).
+- Launch files: `404.html` (absolute asset paths, since GitHub Pages serves it at any depth), `robots.txt`, `sitemap.xml`, and a Person JSON-LD block in the head. `assets/img/og-image.jpg` (1200×630) is a screenshot of the hero; regenerate it if the hero changes. `main.js` loads `gallery.js` with a dynamic import, so a browser without import maps loses only the lightbox (the links still open the images).
+- Image folders are named by kind of system (`telecom`, `hospital`, `expo`, `delivery`), never by client; keep it that way for new galleries.
 - `docs/` is git-ignored local reference material; the published CV is `assets/cv/jose-paolo-de-guzman-cv.pdf`.
 
 ## Redesign direction (agreed with the user)
@@ -42,7 +44,7 @@ Open pages through a server rather than `file://`, so that ES modules and relati
 
 The sources of truth are the existing `index.html` content and the user's CV at `docs/reference/portfolio.pdf`. Never invent achievements, outcomes, metrics, clients or experience; if something is missing, ask the user.
 
-- The site is about the work the user has done, not an interactive copy of the CV: **no dates anywhere**, no experience timeline, and no list of job titles.
+- The site is about the work the user has done, not an interactive copy of the CV: **no dates anywhere** (the footer copyright year, set by `main.js`, is the one agreed exception), no experience timeline, and no list of job titles.
 - **No company or client names** on projects; group projects by kind of system instead. The Head of Development work appears as a "Technical leadership" capability, without a title or dates.
 - Hero title: a combination, such as "Senior Web Developer · AI Automation". "10+ years" comes from the user's own positioning brief.
 - **Skills section:** don't list .NET, MSSQL, AngularJS, React Native or MongoDB as skills. **Project tech tags** stay complete and may include them. No skill proficiency percentages or bars.
