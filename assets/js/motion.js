@@ -26,6 +26,9 @@ const REVEALS = [
   // Work: cover wipes open from the side nearest the text, then the copy.
   { select: '.feature__media', variant: 'wipe' },
   { select: '.feature__body > *', variant: 'fade', stagger: 70, group: '.feature__body', max: 6 },
+  // Filmstrips reveal as one group: thumbnails scrolled out of a strip's
+  // overflow are clipped and would never intersect on their own.
+  { select: '.filmstrip', variant: 'strip' },
   { select: '.index__group-title', variant: 'index' },
   { select: '.index__list > li', variant: 'fade', stagger: 60, group: '.index__list', max: 6 },
 
@@ -90,6 +93,10 @@ function tagElements() {
       step.style.setProperty('--step-delay', `${300 + i * STEP_STAGGER}ms`);
     });
   }
+
+  document.querySelectorAll('.filmstrip').forEach((strip) => {
+    strip.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', Math.min(i, 8)));
+  });
 
   // Sides alternate on desktop, so each cover opens toward its text.
   document.querySelectorAll('.feature:nth-child(even) .feature__media')

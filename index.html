@@ -20,6 +20,7 @@
 
   <link rel="preload" href="assets/fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/photoswipe/5.4.4/photoswipe.css">
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/layout.css">
@@ -28,6 +29,14 @@
   <link rel="stylesheet" href="assets/css/sections.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <link rel="stylesheet" href="assets/css/effects.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "photoswipe": "./vendor/photoswipe/5.4.4/photoswipe.esm.min.js",
+        "photoswipe/lightbox": "./vendor/photoswipe/5.4.4/photoswipe-lightbox.esm.min.js"
+      }
+    }
+  </script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
@@ -37,8 +46,6 @@
     <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2v9m0 0 4-4m-4 4L4 7M2.5 14h11" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
     <symbol id="i-images" viewBox="0 0 16 16"><path d="M2.5 4.5h9v8h-9zM4.5 2.5h9v8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m3 11.5 3-3 2 2 1.5-1.5 2 2" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
     <symbol id="i-close" viewBox="0 0 16 16"><path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-prev" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-    <symbol id="i-next" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
     <symbol id="i-weather" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><path d="M9 2v1.5M3 8h1.5M4.8 3.8l1 1M13.2 3.8l-1 1"/><path d="M8 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.6A2.8 2.8 0 0 0 8 20Z"/></g></symbol>
   </svg>
 
@@ -349,93 +356,146 @@
 
         <div class="features">
           <article class="feature" id="work-medical-benchmarks">
-            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="amb" data-count="7" data-title="Medical Benchmarks Platform">
-              <img src="img/amb/1.webp" alt="" width="1899" height="870" loading="lazy" decoding="async">
-            </button>
+            <figure class="feature__shots" data-pswp-gallery data-title="Medical Benchmarks Platform">
+              <a class="feature__media" href="img/amb/1.webp" data-cover aria-label="Open Medical Benchmarks Platform screenshots, image 1 of 7">
+                <img src="img/amb/md/1.webp" srcset="img/amb/md/1.webp 960w, img/amb/1.webp 1899w" sizes="(min-width: 1024px) 55vw, 92vw" alt="" width="1899" height="870" loading="lazy" decoding="async">
+              </a>
+              <ol class="filmstrip" aria-label="Medical Benchmarks Platform screenshots">
+                <li><a href="img/amb/1.webp" data-pswp-width="1899" data-pswp-height="870" aria-current="true"><img src="img/amb/sm/1.webp" alt="Medical Benchmarks Platform: screenshot 1 of 7" width="360" height="165" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/amb/2.webp" data-pswp-width="1887" data-pswp-height="864"><img src="img/amb/sm/2.webp" alt="Medical Benchmarks Platform: screenshot 2 of 7" width="360" height="165" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/amb/3.webp" data-pswp-width="1901" data-pswp-height="881"><img src="img/amb/sm/3.webp" alt="Medical Benchmarks Platform: screenshot 3 of 7" width="360" height="167" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/amb/4.webp" data-pswp-width="1888" data-pswp-height="826"><img src="img/amb/sm/4.webp" alt="Medical Benchmarks Platform: screenshot 4 of 7" width="360" height="158" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/amb/5.webp" data-pswp-width="1893" data-pswp-height="871"><img src="img/amb/sm/5.webp" alt="Medical Benchmarks Platform: screenshot 5 of 7" width="360" height="166" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/amb/6.webp" data-pswp-width="1890" data-pswp-height="866"><img src="img/amb/sm/6.webp" alt="Medical Benchmarks Platform: screenshot 6 of 7" width="360" height="165" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/amb/7.webp" data-pswp-width="1898" data-pswp-height="866"><img src="img/amb/sm/7.webp" alt="Medical Benchmarks Platform: screenshot 7 of 7" width="360" height="164" loading="lazy" decoding="async"></a></li>
+              </ol>
+            </figure>
             <div class="feature__body">
               <p class="feature__kind"><span>01</span>Enterprise application</p>
               <h3 class="feature__title">Medical Benchmarks Platform</h3>
               <p class="feature__desc">A Laravel app used by Australian medical practices to evaluate financial and operational benchmarks, with automated insights and performance tracking.</p>
               <ul class="tags"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Git</li><li>Windows Server</li></ul>
-              <button class="shots-btn" type="button" data-gallery="amb" data-count="7" data-title="Medical Benchmarks Platform"><svg aria-hidden="true"><use href="#i-images"/></svg>View 7 screenshots</button>
             </div>
           </article>
 
           <article class="feature" id="work-data-warehouse">
-            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="xero" data-count="6" data-title="Xero &amp; HubSpot Data Warehouse">
-              <img src="img/xero/1.webp" alt="" width="1883" height="776" loading="lazy" decoding="async">
-            </button>
+            <figure class="feature__shots" data-pswp-gallery data-title="Xero &amp; HubSpot Data Warehouse">
+              <a class="feature__media" href="img/xero/1.webp" data-cover aria-label="Open Xero &amp; HubSpot Data Warehouse screenshots, image 1 of 6">
+                <img src="img/xero/md/1.webp" srcset="img/xero/md/1.webp 960w, img/xero/1.webp 1883w" sizes="(min-width: 1024px) 55vw, 92vw" alt="" width="1883" height="776" loading="lazy" decoding="async">
+              </a>
+              <ol class="filmstrip" aria-label="Xero &amp; HubSpot Data Warehouse screenshots">
+                <li><a href="img/xero/1.webp" data-pswp-width="1883" data-pswp-height="776" aria-current="true"><img src="img/xero/sm/1.webp" alt="Xero &amp; HubSpot Data Warehouse: screenshot 1 of 6" width="360" height="148" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/xero/2.webp" data-pswp-width="1690" data-pswp-height="847"><img src="img/xero/sm/2.webp" alt="Xero &amp; HubSpot Data Warehouse: screenshot 2 of 6" width="360" height="180" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/xero/3.webp" data-pswp-width="1890" data-pswp-height="740"><img src="img/xero/sm/3.webp" alt="Xero &amp; HubSpot Data Warehouse: screenshot 3 of 6" width="360" height="141" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/xero/4.webp" data-pswp-width="1876" data-pswp-height="745"><img src="img/xero/sm/4.webp" alt="Xero &amp; HubSpot Data Warehouse: screenshot 4 of 6" width="360" height="143" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/xero/5.webp" data-pswp-width="1901" data-pswp-height="827"><img src="img/xero/sm/5.webp" alt="Xero &amp; HubSpot Data Warehouse: screenshot 5 of 6" width="360" height="157" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/xero/6.webp" data-pswp-width="1891" data-pswp-height="804"><img src="img/xero/sm/6.webp" alt="Xero &amp; HubSpot Data Warehouse: screenshot 6 of 6" width="360" height="153" loading="lazy" decoding="async"></a></li>
+              </ol>
+            </figure>
             <div class="feature__body">
               <p class="feature__kind"><span>02</span>Integration &amp; data</p>
               <h3 class="feature__title">Xero &amp; HubSpot Data Warehouse</h3>
               <p class="feature__desc">A backend service consolidating Xero, HubSpot and NetSuite SuiteQL data into a centralised data warehouse for reporting and analytics.</p>
               <ul class="tags"><li>PHP</li><li>Laravel</li><li>MSSQL</li><li>Xero API</li><li>HubSpot API</li><li>NetSuite SuiteQL</li></ul>
-              <button class="shots-btn" type="button" data-gallery="xero" data-count="6" data-title="Xero &amp; HubSpot Data Warehouse"><svg aria-hidden="true"><use href="#i-images"/></svg>View 6 screenshots</button>
             </div>
           </article>
 
           <article class="feature" id="work-ekyc">
-            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="ekyc" data-count="5" data-title="E-KYC Identity Verification">
-              <img src="img/ekyc/1.webp" alt="" width="576" height="309" loading="lazy" decoding="async">
-            </button>
+            <figure class="feature__shots" data-pswp-gallery data-title="E-KYC Identity Verification">
+              <a class="feature__media" href="img/ekyc/1.webp" data-cover aria-label="Open E-KYC Identity Verification screenshots, image 1 of 5">
+                <img src="img/ekyc/1.webp" alt="" width="576" height="309" loading="lazy" decoding="async">
+              </a>
+              <ol class="filmstrip" aria-label="E-KYC Identity Verification screenshots">
+                <li><a href="img/ekyc/1.webp" data-pswp-width="576" data-pswp-height="309" aria-current="true"><img src="img/ekyc/sm/1.webp" alt="E-KYC Identity Verification: screenshot 1 of 5" width="360" height="193" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/ekyc/2.webp" data-pswp-width="575" data-pswp-height="323"><img src="img/ekyc/sm/2.webp" alt="E-KYC Identity Verification: screenshot 2 of 5" width="360" height="202" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/ekyc/3.webp" data-pswp-width="575" data-pswp-height="323"><img src="img/ekyc/sm/3.webp" alt="E-KYC Identity Verification: screenshot 3 of 5" width="360" height="202" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/ekyc/4.webp" data-pswp-width="575" data-pswp-height="315"><img src="img/ekyc/sm/4.webp" alt="E-KYC Identity Verification: screenshot 4 of 5" width="360" height="197" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/ekyc/5.webp" data-pswp-width="575" data-pswp-height="251"><img src="img/ekyc/sm/5.webp" alt="E-KYC Identity Verification: screenshot 5 of 5" width="360" height="157" loading="lazy" decoding="async"></a></li>
+              </ol>
+            </figure>
             <div class="feature__body">
               <p class="feature__kind"><span>03</span>AI &amp; verification</p>
               <h3 class="feature__title">E-KYC Identity Verification</h3>
               <p class="feature__desc">A digital identity verification platform with facial recognition and document verification, using AWS Rekognition and Google Cloud Vision.</p>
               <ul class="tags"><li>AWS Rekognition</li><li>Google Cloud Vision</li></ul>
-              <button class="shots-btn" type="button" data-gallery="ekyc" data-count="5" data-title="E-KYC Identity Verification"><svg aria-hidden="true"><use href="#i-images"/></svg>View 5 screenshots</button>
             </div>
           </article>
 
           <article class="feature" id="work-sales-force">
-            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="globe" data-count="7" data-title="Telecom Sales Force Automation">
-              <img src="img/globe/2.webp" alt="" width="1920" height="1245" loading="lazy" decoding="async">
-            </button>
+            <figure class="feature__shots" data-pswp-gallery data-title="Telecom Sales Force Automation">
+              <a class="feature__media" href="img/globe/2.webp" data-cover aria-label="Open Telecom Sales Force Automation screenshots, image 2 of 7">
+                <img src="img/globe/md/2.webp" srcset="img/globe/md/2.webp 960w, img/globe/2.webp 1920w" sizes="(min-width: 1024px) 55vw, 92vw" alt="" width="1920" height="1245" loading="lazy" decoding="async">
+              </a>
+              <ol class="filmstrip" aria-label="Telecom Sales Force Automation screenshots">
+                <li><a href="img/globe/1.webp" data-pswp-width="839" data-pswp-height="595"><img src="img/globe/sm/1.webp" alt="Telecom Sales Force Automation: screenshot 1 of 7" width="360" height="255" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/globe/2.webp" data-pswp-width="1920" data-pswp-height="1245" aria-current="true"><img src="img/globe/sm/2.webp" alt="Telecom Sales Force Automation: screenshot 2 of 7" width="360" height="233" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/globe/3.webp" data-pswp-width="1920" data-pswp-height="1245"><img src="img/globe/sm/3.webp" alt="Telecom Sales Force Automation: screenshot 3 of 7" width="360" height="233" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/globe/4.webp" data-pswp-width="1277" data-pswp-height="719"><img src="img/globe/sm/4.webp" alt="Telecom Sales Force Automation: screenshot 4 of 7" width="360" height="203" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/globe/5.webp" data-pswp-width="720" data-pswp-height="1280"><img src="img/globe/sm/5.webp" alt="Telecom Sales Force Automation: screenshot 5 of 7" width="202" height="360" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/globe/6.webp" data-pswp-width="720" data-pswp-height="1280"><img src="img/globe/sm/6.webp" alt="Telecom Sales Force Automation: screenshot 6 of 7" width="202" height="360" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/globe/7.webp" data-pswp-width="720" data-pswp-height="1280"><img src="img/globe/sm/7.webp" alt="Telecom Sales Force Automation: screenshot 7 of 7" width="202" height="360" loading="lazy" decoding="async"></a></li>
+              </ol>
+            </figure>
             <div class="feature__body">
               <p class="feature__kind"><span>04</span>Enterprise application</p>
               <h3 class="feature__title">Telecom Sales Force Automation</h3>
               <p class="feature__desc">A web system for automating telecom sales operations: field sales enablement and activity tracking.</p>
               <ul class="tags"><li>PHP</li><li>CodeIgniter</li></ul>
-              <button class="shots-btn" type="button" data-gallery="globe" data-count="7" data-title="Telecom Sales Force Automation"><svg aria-hidden="true"><use href="#i-images"/></svg>View 7 screenshots</button>
             </div>
           </article>
 
           <article class="feature" id="work-hospital">
-            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="mytmc" data-count="1" data-title="Hospital Patient App &amp; Backend">
-              <img src="img/mytmc/1.webp" alt="" width="513" height="507" loading="lazy" decoding="async">
-            </button>
+            <figure class="feature__shots" data-pswp-gallery data-title="Hospital Patient App &amp; Backend">
+              <a class="feature__media" href="img/mytmc/1.webp" data-pswp-width="513" data-pswp-height="507" aria-label="Open Hospital Patient App &amp; Backend screenshot">
+                <img src="img/mytmc/1.webp" alt="" width="513" height="507" loading="lazy" decoding="async">
+              </a>
+            </figure>
             <div class="feature__body">
               <p class="feature__kind"><span>05</span>Healthcare platform</p>
               <h3 class="feature__title">Hospital Patient App &amp; Backend</h3>
               <p class="feature__desc">A web and mobile healthcare app: patients access hospital records and test results, view doctors and schedules, navigate the facility with wayfinding, and follow hospital news and announcements.</p>
               <ul class="tags"><li>PHP</li><li>Laravel</li><li>MSSQL</li></ul>
-              <button class="shots-btn" type="button" data-gallery="mytmc" data-count="1" data-title="Hospital Patient App &amp; Backend"><svg aria-hidden="true"><use href="#i-images"/></svg>View screenshot</button>
             </div>
           </article>
 
           <article class="feature feature--portrait" id="work-expo">
-            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="philconstruct" data-count="6" data-title="Construction Expo Registration Platform">
-              <img src="img/philconstruct/1.webp" alt="" width="900" height="1200" loading="lazy" decoding="async">
-            </button>
+            <figure class="feature__shots" data-pswp-gallery data-title="Construction Expo Registration Platform">
+              <a class="feature__media" href="img/philconstruct/1.webp" data-cover aria-label="Open Construction Expo Registration Platform screenshots, image 1 of 6">
+                <img src="img/philconstruct/1.webp" alt="" width="900" height="1200" loading="lazy" decoding="async">
+              </a>
+              <ol class="filmstrip" aria-label="Construction Expo Registration Platform screenshots">
+                <li><a href="img/philconstruct/1.webp" data-pswp-width="900" data-pswp-height="1200" aria-current="true"><img src="img/philconstruct/sm/1.webp" alt="Construction Expo Registration Platform: screenshot 1 of 6" width="270" height="360" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/philconstruct/2.webp" data-pswp-width="750" data-pswp-height="1334"><img src="img/philconstruct/sm/2.webp" alt="Construction Expo Registration Platform: screenshot 2 of 6" width="202" height="360" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/philconstruct/3.webp" data-pswp-width="576" data-pswp-height="1024"><img src="img/philconstruct/sm/3.webp" alt="Construction Expo Registration Platform: screenshot 3 of 6" width="202" height="360" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/philconstruct/4.webp" data-pswp-width="750" data-pswp-height="1334"><img src="img/philconstruct/sm/4.webp" alt="Construction Expo Registration Platform: screenshot 4 of 6" width="202" height="360" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/philconstruct/5.webp" data-pswp-width="750" data-pswp-height="1334"><img src="img/philconstruct/sm/5.webp" alt="Construction Expo Registration Platform: screenshot 5 of 6" width="202" height="360" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/philconstruct/6.webp" data-pswp-width="750" data-pswp-height="1334"><img src="img/philconstruct/sm/6.webp" alt="Construction Expo Registration Platform: screenshot 6 of 6" width="202" height="360" loading="lazy" decoding="async"></a></li>
+              </ol>
+            </figure>
             <div class="feature__body">
               <p class="feature__kind"><span>06</span>Mobile platform &amp; API</p>
               <h3 class="feature__title">Construction Expo Registration Platform</h3>
               <p class="feature__desc">A backend management system and API for mobile event registration on Android and iOS: QR-based registration, exhibitor tracking, booth navigation, visitor tracking and event note sharing.</p>
               <ul class="tags"><li>PHP</li><li>Laravel</li><li>JavaScript</li><li>jQuery</li><li>MySQL</li><li>Git</li><li>Linux Ubuntu</li><li>Postman</li></ul>
-              <button class="shots-btn" type="button" data-gallery="philconstruct" data-count="6" data-title="Construction Expo Registration Platform"><svg aria-hidden="true"><use href="#i-images"/></svg>View 6 screenshots</button>
             </div>
           </article>
 
           <article class="feature feature--portrait" id="work-delivery">
-            <button class="feature__media" type="button" tabindex="-1" aria-hidden="true" data-gallery="pasabuy" data-count="3" data-title="On-demand Delivery Platform">
-              <img src="img/pasabuy/1.webp" alt="" width="604" height="1280" loading="lazy" decoding="async">
-            </button>
+            <figure class="feature__shots" data-pswp-gallery data-title="On-demand Delivery Platform">
+              <a class="feature__media" href="img/pasabuy/1.webp" data-cover aria-label="Open On-demand Delivery Platform screenshots, image 1 of 3">
+                <img src="img/pasabuy/1.webp" alt="" width="604" height="1280" loading="lazy" decoding="async">
+              </a>
+              <ol class="filmstrip" aria-label="On-demand Delivery Platform screenshots">
+                <li><a href="img/pasabuy/1.webp" data-pswp-width="604" data-pswp-height="1280" aria-current="true"><img src="img/pasabuy/sm/1.webp" alt="On-demand Delivery Platform: screenshot 1 of 3" width="170" height="360" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/pasabuy/2.webp" data-pswp-width="646" data-pswp-height="1280"><img src="img/pasabuy/sm/2.webp" alt="On-demand Delivery Platform: screenshot 2 of 3" width="182" height="360" loading="lazy" decoding="async"></a></li>
+                <li><a href="img/pasabuy/3.webp" data-pswp-width="616" data-pswp-height="1280"><img src="img/pasabuy/sm/3.webp" alt="On-demand Delivery Platform: screenshot 3 of 3" width="173" height="360" loading="lazy" decoding="async"></a></li>
+              </ol>
+            </figure>
             <div class="feature__body">
               <p class="feature__kind"><span>07</span>Mobile platform &amp; API</p>
               <h3 class="feature__title">On-demand Delivery Platform</h3>
               <p class="feature__desc">A backend system and app for on-demand delivery and shopping on Android and iOS: ordering, grocery delivery and item requests fulfilled by riders.</p>
               <ul class="tags"><li>PHP</li><li>Laravel</li><li>JavaScript</li><li>React Native</li><li>MySQL</li></ul>
-              <button class="shots-btn" type="button" data-gallery="pasabuy" data-count="3" data-title="On-demand Delivery Platform"><svg aria-hidden="true"><use href="#i-images"/></svg>View 3 screenshots</button>
             </div>
           </article>
         </div>
@@ -562,7 +622,7 @@
               <li class="flow__step">Sends a notification to a Slack channel</li>
               <li class="flow__step flow__step--guard">Error handling: Slack alerts and error logging in Airtable</li>
             </ol>
-            <footer class="flow__foot">
+            <footer class="flow__foot" data-pswp-gallery data-title="Client Onboarding Automation">
               <ul class="logos" aria-label="Integrations">
                 <li><img src="assets/img/logos/n8n.svg" alt="n8n" title="n8n" width="24" height="24"></li>
                 <li><img src="assets/img/logos/quickbooks.svg" alt="QuickBooks" title="QuickBooks" width="24" height="24"></li>
@@ -570,7 +630,7 @@
                 <li><img src="assets/img/logos/slack.svg" alt="Slack" title="Slack" width="24" height="24"></li>
               </ul>
               <p class="flow__stack">n8n · HubSpot · QuickBooks API · Google Drive API · Airtable API · Slack API</p>
-              <button class="shots-btn" type="button" data-gallery="client-onboarding-n8n" data-count="1" data-title="Client Onboarding Automation"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+              <a class="shots-btn" href="img/client-onboarding-n8n/1.webp" data-pswp-width="1543" data-pswp-height="530"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</a>
             </footer>
           </article>
 
@@ -588,7 +648,7 @@
               <li class="flow__step">Pushes the parsed data into the data warehouse for reporting and financial reconciliation</li>
               <li class="flow__step flow__step--guard">Logs each processed file and result for audit and tracking</li>
             </ol>
-            <footer class="flow__foot">
+            <footer class="flow__foot" data-pswp-gallery data-title="AI Invoice Processing">
               <ul class="logos" aria-label="Integrations">
                 <li><img src="assets/img/logos/power-automate.svg" alt="Power Automate" title="Power Automate" width="24" height="24"></li>
                 <li><img src="assets/img/logos/outlook.svg" alt="Outlook" title="Outlook" width="24" height="24"></li>
@@ -596,7 +656,7 @@
                 <li><img src="assets/img/logos/database.svg" alt="Data warehouse" title="Data warehouse" width="24" height="24"></li>
               </ul>
               <p class="flow__stack">Power Automate · AI Builder · Outlook · SQL Data Warehouse · Power BI</p>
-              <button class="shots-btn" type="button" data-gallery="ai-invoice-parser" data-count="1" data-title="AI Invoice Processing"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+              <a class="shots-btn" href="img/ai-invoice-parser/1.webp" data-pswp-width="667" data-pswp-height="719"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</a>
             </footer>
           </article>
 
@@ -614,7 +674,7 @@
               <li class="flow__step">Announces the new task in Microsoft Teams</li>
               <li class="flow__step flow__step--guard">Emails without a task are ignored; failed extractions and notifications are logged</li>
             </ol>
-            <footer class="flow__foot">
+            <footer class="flow__foot" data-pswp-gallery data-title="AI Email Task Extractor">
               <ul class="logos" aria-label="Integrations">
                 <li><img src="assets/img/logos/power-automate.svg" alt="Power Automate" title="Power Automate" width="24" height="24"></li>
                 <li><img src="assets/img/logos/outlook.svg" alt="Outlook" title="Outlook" width="24" height="24"></li>
@@ -622,7 +682,7 @@
                 <li><img src="assets/img/logos/teams.png" alt="Microsoft Teams" title="Microsoft Teams" width="24" height="24"></li>
               </ul>
               <p class="flow__stack">Power Automate · AI Builder · Outlook · Microsoft Teams · Excel / SharePoint</p>
-              <button class="shots-btn" type="button" data-gallery="ai-email-task-extractor" data-count="1" data-title="AI Email Task Extractor"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+              <a class="shots-btn" href="img/ai-email-task-extractor/1.webp" data-pswp-width="518" data-pswp-height="732"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</a>
             </footer>
           </article>
 
@@ -640,7 +700,7 @@
               <li class="flow__step">Updates the post's status in Google Sheets to “Approved”</li>
               <li class="flow__step flow__step--guard">Unapproved posts stop the workflow; Google Sheets keeps the full audit trail</li>
             </ol>
-            <footer class="flow__foot">
+            <footer class="flow__foot" data-pswp-gallery data-title="Facebook Post Scheduler">
               <ul class="logos" aria-label="Integrations">
                 <li><img src="assets/img/logos/n8n.svg" alt="n8n" title="n8n" width="24" height="24"></li>
                 <li><img src="assets/img/logos/gmail.svg" alt="Gmail" title="Gmail" width="24" height="24"></li>
@@ -648,7 +708,7 @@
                 <li><img src="assets/img/logos/facebook.png" alt="Facebook" title="Facebook" width="24" height="24"></li>
               </ul>
               <p class="flow__stack">n8n · Gmail API · Google Sheets API · Facebook Graph API</p>
-              <button class="shots-btn" type="button" data-gallery="fb-approval-posting" data-count="1" data-title="Facebook Post Scheduler"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+              <a class="shots-btn" href="img/fb-approval-posting/1.webp" data-pswp-width="1529" data-pswp-height="457"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</a>
             </footer>
           </article>
 
@@ -668,7 +728,7 @@
               <li class="flow__step">Uploads the image and caption to a Facebook Page through the Graph API</li>
               <li class="flow__step flow__step--guard">Logs every quote and image reference in Google Sheets to prevent reuse</li>
             </ol>
-            <footer class="flow__foot">
+            <footer class="flow__foot" data-pswp-gallery data-title="AI Social Media Content Creator">
               <ul class="logos" aria-label="Integrations">
                 <li><img src="assets/img/logos/n8n.svg" alt="n8n" title="n8n" width="24" height="24"></li>
                 <li><img src="assets/img/logos/gemini.svg" alt="Google Gemini" title="Google Gemini" width="24" height="24"></li>
@@ -677,7 +737,8 @@
                 <li><img src="assets/img/logos/facebook.png" alt="Facebook" title="Facebook" width="24" height="24"></li>
               </ul>
               <p class="flow__stack">n8n · Google Gemini · OpenWeatherMap API · Google Sheets API · Imejis API · Facebook Graph API</p>
-              <button class="shots-btn" type="button" data-gallery="ai-socmed-content-creator" data-count="2" data-title="AI Social Media Content Creator"><svg aria-hidden="true"><use href="#i-images"/></svg>View 2 screenshots</button>
+              <a class="shots-btn" href="img/ai-socmed-content-creator/1.webp" data-pswp-width="1326" data-pswp-height="727"><svg aria-hidden="true"><use href="#i-images"/></svg>View 2 screenshots</a>
+              <a href="img/ai-socmed-content-creator/2.webp" data-pswp-width="622" data-pswp-height="734" hidden>Screenshot 2</a>
             </footer>
           </article>
 
@@ -701,9 +762,9 @@
                 <h3 class="flow__title">Client Intake AI Agent</h3>
               </header>
               <p class="flow__summary">An internal AI agent for lead intake, integrated with Power Automate.</p>
-              <footer class="flow__foot">
+              <footer class="flow__foot" data-pswp-gallery data-title="Client Intake AI Agent">
                 <p class="flow__stack">Power Automate · AI</p>
-                <button class="shots-btn" type="button" data-gallery="client-onboarding-power-automate" data-count="1" data-title="Client Intake AI Agent"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+                <a class="shots-btn" href="img/client-onboarding-power-automate/1.webp" data-pswp-width="280" data-pswp-height="722"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</a>
               </footer>
             </article>
           </div>
@@ -730,7 +791,7 @@
                 <dt>Custom tools</dt><dd>GetSlots, BookSlots, UpdateSlots and CancelSlots, each calling its n8n webhook</dd>
               </dl>
             </details>
-            <footer class="flow__foot">
+            <footer class="flow__foot" data-pswp-gallery data-title="AI Receptionist &amp; Appointment Scheduling">
               <ul class="logos" aria-label="Integrations">
                 <li><img src="assets/img/logos/n8n.svg" alt="n8n" title="n8n" width="24" height="24"></li>
                 <li><img src="assets/img/logos/vapi.svg" alt="Vapi" title="Vapi" width="24" height="24"></li>
@@ -739,7 +800,7 @@
                 <li><img src="assets/img/logos/elevenlabs.png" alt="ElevenLabs" title="ElevenLabs" width="24" height="24"></li>
               </ul>
               <p class="flow__stack">n8n · Vapi (GPT-5) · ElevenLabs · Google Calendar API · Airtable</p>
-              <button class="shots-btn" type="button" data-gallery="ai-receptionist" data-count="1" data-title="AI Receptionist &amp; Appointment Scheduling"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</button>
+              <a class="shots-btn" href="img/ai-receptionist/1.webp" data-pswp-width="863" data-pswp-height="666"><svg aria-hidden="true"><use href="#i-images"/></svg>View workflow</a>
             </footer>
           </article>
         </div>
@@ -769,21 +830,5 @@
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
-
-  <!-- Screenshot gallery -->
-  <dialog class="gallery" aria-labelledby="gallery-title" data-gallery-dialog>
-    <div class="gallery__bar">
-      <h2 class="gallery__title" id="gallery-title" data-gallery-title></h2>
-      <span class="gallery__count" data-gallery-count aria-live="polite"></span>
-      <button class="icon-btn" type="button" data-gallery-close aria-label="Close gallery"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
-    </div>
-    <div class="gallery__stage">
-      <img class="gallery__img" alt="" data-gallery-img>
-    </div>
-    <div class="gallery__controls">
-      <button class="icon-btn" type="button" data-gallery-prev aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
-      <button class="icon-btn" type="button" data-gallery-next aria-label="Next screenshot"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
-    </div>
-  </dialog>
 </body>
 </html>

@@ -378,3 +378,20 @@
     clip-path: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Filmstrips: thumbnails rise in sequence once the strip is in view
+   -------------------------------------------------------------------------- */
+
+.motion [data-reveal="strip"] li {
+  opacity: 0;
+  transform: translate3d(0, 0.75rem, 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-reveal) calc(400ms + var(--i, 0) * 55ms),
+    transform var(--dur-slow) var(--ease-reveal) calc(400ms + var(--i, 0) * 55ms);
+}
+
+.motion [data-reveal="strip"].is-in li {
+  opacity: 1;
+  transform: none;
+}
